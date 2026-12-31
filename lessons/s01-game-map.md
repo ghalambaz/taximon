@@ -64,6 +64,10 @@ A voluntary return has four years. Old years run out on **31 December**: 2022 en
 **You know the map:** collect, receive, file, check.
 :::
 
+## Tips
+- Do the sections in order; later ones use the figures you type earlier.
+- Collect last year's wage statement before you start.
+
 ## The law behind this section
 
 - [§ 25 EStG](/laws.html#estg/25): Veranlagungszeitraum, Steuererklärungspflicht

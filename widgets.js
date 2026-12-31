@@ -212,6 +212,11 @@ if(typeof document !== 'undefined'){
   .tx-big{font-size:34px;font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums}.tx-n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .tx-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}tr.tx-sum td{font-weight:700}.widget details.tx-g{margin:10px 0}
   .tx-ok{color:var(--ok)}.tx-no{color:var(--mute)}`;
+  if(location.pathname.startsWith('/t/taximon')) css.textContent += `
+  :root{--bg:light-dark(#f5f7f6,#101815);--panel:light-dark(#fff,#18221e);--soft:light-dark(#eef6f2,#1d2a24);--ink:light-dark(#17231f,#edf5f0);--mute:light-dark(#66756f,#a3b2aa);--line:light-dark(#e2e9e5,#304139);--steel:var(--line);
+    --serif:system-ui,-apple-system,"Segoe UI",sans-serif;--sans:var(--serif);--r:16px;--read:760px;--shadow:0 10px 30px light-dark(#18362a0f,#0000002e)}
+  main{font-size:16.5px}.widget .box,.box.fa{border-radius:16px;box-shadow:var(--shadow)}
+  button.main{background:#16a374;border-color:#16a374;color:#fff}button.main:hover{background:#12905f}`;
   document.head.append(css);
 }
 

@@ -64,6 +64,10 @@ I started a list of office days and home-office days for this year.
 **You have your number:** everything above €1,230 now works for you.
 :::
 
+## Tips
+- Count office days and home days weekly, not from memory in spring.
+- Keep invoices for work equipment.
+
 ## The law behind this section
 
 - [§ 9 EStG](/laws.html#estg/9): Werbungskosten

@@ -45,6 +45,9 @@ I set a reminder to check my plan once a year, together with my tax report.
 **You have the map of the long game.**
 :::
 
+## Tips
+- Do not lock money away only for the tax effect; check costs and access first.
+
 ## The law behind this section
 
 - [§ 7 EStG](/laws.html#estg/7): Absetzung für Abnutzung oder Substanzverringerung

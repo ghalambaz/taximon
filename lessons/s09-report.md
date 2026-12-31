@@ -37,6 +37,9 @@ This is an **estimate** to learn with. It does not cover capital income, rent in
 **Your report is ready.** Download it and keep it next to your Bescheid.
 :::
 
+## Tips
+- Save the report with your assessment so you can compare them.
+
 ## The law behind this section
 
 - [§ 2 EStG](/laws.html#estg/2): Umfang der Besteuerung, Begriffsbestimmungen

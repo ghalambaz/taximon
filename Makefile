@@ -1,5 +1,5 @@
 PREFIX ?= $(HOME)/.local
-.PHONY: build laws run test install
+.PHONY: build laws run stop restart test install
 
 build: ## build ./taximon
 	CGO_ENABLED=0 go build -trimpath -o taximon .
@@ -7,11 +7,16 @@ build: ## build ./taximon
 laws: build ## download or update the tax laws
 	./taximon -update-laws
 
-run: build
-	./taximon -open
+run: build ## start, replacing a copy that is already running
+	./taximon -open -restart
+
+restart: run
+
+stop: build ## stop the running app
+	./taximon -stop
 
 test:
-	node test/tax.test.js && go vet ./... && go test ./...
+	node test/tax.test.js && node test/hints.test.js && go vet ./... && go test ./...
 
 install: build ## copy to ~/.local/bin and add it to the app menu
 	mkdir -p $(PREFIX)/bin $(PREFIX)/share/applications $(PREFIX)/share/icons/hicolor/scalable/apps

@@ -43,6 +43,9 @@ I set or checked my Freistellungsauftrag (all banks together: at most €1,000 a
 **You can estimate investment tax** before you sell.
 :::
 
+## Tips
+- Set the Freistellungsauftrag at every bank you use, within the total allowance.
+
 ## The law behind this section
 
 - [§ 20 EStG](/laws.html#estg/20)

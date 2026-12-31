@@ -37,6 +37,9 @@ I set a calendar reminder to build next year's report.
 **Season complete.** Next: part B, money moves. Company parts come later.
 :::
 
+## Tips
+- Make one folder per year and drop every receipt in it at once.
+
 ## The law behind this section
 
 - [§ 11 EStG](/laws.html#estg/11)

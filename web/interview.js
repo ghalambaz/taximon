@@ -128,13 +128,43 @@ function load(y){
 const input = x => {
   const v = d[x.key] ?? '';
   const help = x.help ? `<small>${esc(x.help)}</small>` : '';
-  if(x.type === 'yes') return `<div class="iv-q"><label><input type="checkbox" data-k="${x.key}" ${v ? 'checked' : ''}> ${esc(x.label)}</label>${help}</div>`;
+  const hint = window.Hints.of(x.key, year);
+  if(x.type === 'yes') return `<div class="iv-q"><label><input type="checkbox" data-k="${x.key}" ${v ? 'checked' : ''}> ${esc(x.label)}</label>${help}${hint}</div>`;
   const field = x.type === 'choice' ? `<select data-k="${x.key}" id="f-${x.key}">${x.options.map(o => `<option value="${o[0]}" ${String(v) === o[0] ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`
     : `<input type="text" inputmode="decimal" data-k="${x.key}" id="f-${x.key}" value="${esc(v)}" placeholder="${x.type === 'money' ? '€' : ''}">`;
-  return `<div class="iv-q"><label for="f-${x.key}">${esc(x.label)}</label>${help}${field}</div>`;
+  return `<div class="iv-q"><label for="f-${x.key}">${esc(x.label)}</label>${help}${field}${x.key === 'officeDays' || x.key === 'homeDays' ? `<p class="warn daycheck" role="status"></p>` : ''}${hint}</div>`;
 };
 const live = () => { const c = T.compute(answers(), year);
   return !c.gross && !c.due ? '' : c.refund == null ? `Tax for ${year}: ${eur(c.due)}` : `${c.refund >= 0 ? 'Refund' : 'To pay'} so far: ${eur(Math.abs(c.refund))}`; };
+
+/* the calculator of one step: what its answers add, and what other numbers would do */
+const NO_CALC = ['About you', 'What applies to you?', 'Your documents'];
+const worth = c => c.refund == null ? -c.due : c.refund;
+const signedEur = v => (v > 0 ? '+' : '') + eur(v);
+const trialFields = p => shown(p).filter(x => x.type === 'money' || x.type === 'num');
+const figure = (label, value) => `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`;
+function stepFigures(p){
+  const a = answers(), now = T.compute(a, year), keys = new Set(p.qs.map(x => x.key));
+  const without = T.compute(Object.fromEntries(Object.entries(a).filter(([k]) => !keys.has(k))), year);
+  const total = figure(now.refund == null ? 'Tax for the year' : now.refund >= 0 ? 'Estimated refund now' : 'To pay now', eur(Math.abs(worth(now))));
+  if(keys.has('gross')) return total + figure('Taxable income', eur(now.zve)) + figure('Income tax and surcharges', eur(now.due));
+  return figure('This step changes your result by', signedEur(worth(now) - worth(without))) + figure('Taxable income changes by', signedEur(now.zve - without.zve)) + total;
+}
+function tried(p){
+  const a = answers(), t = {...a}; let changed = false;
+  main.querySelectorAll('[data-try]').forEach(i => { if(i.value.trim() !== String(a[i.dataset.try] ?? '')){ t[i.dataset.try] = i.value.trim(); changed = true; } });
+  if(!changed) return 'Change a number to compare. Your answers stay as they are.';
+  const before = T.compute(a, year), after = T.compute(t, year), diff = worth(after) - worth(before);
+  return `${after.refund == null ? 'Tax' : after.refund >= 0 ? 'Refund' : 'To pay'} with these numbers: <b>${eur(Math.abs(worth(after)))}</b> (${diff ? signedEur(diff) + (diff > 0 ? ' better' : ' worse') : 'no change'}).`;
+}
+function calculator(p){
+  if(NO_CALC.includes(p.title)) return '';
+  const fields = trialFields(p);
+  return `<section class="calc"><h3>Calculator for this step</h3><div class="metrics three">${stepFigures(p)}</div>
+    ${d.has_riester && p.qs.some(x => x.key === 'has_riester') ? '<p class="mute">Riester is not calculated here.</p>' : ''}
+    ${fields.length ? `<details><summary>What if? Try other numbers</summary><div class="trial">${fields.map(x => `<label>${esc(x.label)}<input type="text" inputmode="decimal" data-try="${x.key}" value="${esc(d[x.key] ?? '')}"></label>`).join('')}</div><p class="tryout" aria-live="polite">${'Change a number to compare. Your answers stay as they are.'}</p></details>` : ''}
+    <p class="mute small">An estimate from this app's rules, not a promise from the tax office.</p></section>`;
+}
 
 /* what to type into ELSTER, per form */
 const entries = () => visible().filter(p => p.form && !p.title.startsWith('Your documents')).map(p => ({p, list: shown(p).filter(x => d[x.key] && d[x.key] !== '0' && !x.key.startsWith('has_'))
@@ -166,10 +196,14 @@ function render(){
   main.innerHTML = `<div class="iv-top"><label>Tax year <select id="year">${Object.keys(T.RULES).reverse().map(y => `<option ${+y === +year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
       <span class="mute">${p ? `Page ${at + 1} of ${pages.length}` : 'Result'}</span></div>
     <div class="iv-bar"><i style="width:${Math.round(100 * at / pages.length)}%"></i></div>
-    <div class="iv-steps">${[...pages.map(x => x.title), 'Result'].map((t, i) => `<button data-go="${i}" ${i === at ? 'aria-current="step"' : ''}>${t}</button>`).join('')}</div>
-    ${p ? `<h2>${p.title}</h2>${p.form ? `<p class="mute">ELSTER: ${p.form}</p>` : ''}${p.intro ? `<p>${p.intro}</p>` : ''}${shown(p).map(input).join('')}
+    <div class="iv-grid"><div class="card">
+    ${p ? `<h2>${p.title}</h2>${p.form ? `<p class="mute">ELSTER: ${p.form}</p>` : ''}${p.intro ? `<p>${p.intro}</p>` : ''}${window.Hints.page(p.title)}${shown(p).map(input).join('')}${calculator(p)}
       <p><a href="/advisor.html?q=${encodeURIComponent(`Tax year ${year}, topic "${p.title}": what can I deduct or must I declare, and under which conditions?`)}">Ask the advisor about this page</a></p>` : result()}
-    <div class="iv-nav">${at ? '<button data-go="' + (at - 1) + '">Back</button>' : ''}${p ? '<button class="ask" data-go="' + (at + 1) + '">Next</button>' : ''}<span class="mute live" aria-live="polite">${live()}</span></div>`;
+    <div class="iv-nav">${at ? '<button data-go="' + (at - 1) + '">Back</button>' : ''}${p ? '<button class="ask" data-go="' + (at + 1) + '">Next</button>' : ''}<span class="mute live" aria-live="polite">${live()}</span></div></div>
+    <aside class="card"><h3>In this return</h3><div class="iv-steps">${[...pages.map(x => x.title), 'Result'].map((t, i) => `<button data-go="${i}" ${i === at ? 'aria-current="step"' : ''}>${t}</button>`).join('')}</div></aside></div>`;
+  const daycheck = () => main.querySelectorAll('.daycheck').forEach(e => { e.textContent = window.Hints.check(answers(), year); e.hidden = !e.textContent; });
+  daycheck();
+  main.querySelectorAll('[data-try]').forEach(i => i.oninput = () => main.querySelector('.tryout').innerHTML = tried(p));
   main.querySelector('#year').onchange = e => load(+e.target.value);
   main.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { touched = true; const from = pages[at]; if(from && !d.pagesSeen.includes(from.title)){ d.pagesSeen.push(from.title); save(); } at = +b.dataset.go; render(); scrollTo(0, 0); });
   main.querySelectorAll('[data-k]').forEach(i => i.oninput = i.onchange = () => {
@@ -177,6 +211,10 @@ function render(){
     d.built = !!(+String(answers().gross).replace(',', '.') > 0);
     save();
     main.querySelector('.live').textContent = live();
+    window.Shell.showReturn(notes.years);
+    daycheck();
+    const box = main.querySelector('.calc .metrics'); if(box) box.innerHTML = stepFigures(p);
+    const own = main.querySelector(`[data-try="${i.dataset.k}"]`); if(own){ own.value = i.value.trim(); main.querySelector('.tryout').innerHTML = tried(p); }
     // a tick or a choice can add or remove questions and pages
     if(i.type === 'checkbox' || i.tagName === 'SELECT'){ const key = i.dataset.k; render(); main.querySelector(`[data-k="${key}"]`)?.focus(); }
   });

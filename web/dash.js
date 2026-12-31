@@ -5,22 +5,23 @@ const eur = v => (v < 0 ? '−' : '') + '€' + Math.abs(Math.round(v)).toLocale
 const DEADLINES = [['2026-12-31','Voluntary return for 2022'],['2027-08-02','Return for 2026, if you must file'],['2027-12-31','Voluntary return for 2023'],
   ['2028-12-31','Voluntary return for 2024'],['2029-12-31','Voluntary return for 2025'],['2030-12-31','Voluntary return for 2026']];
 const date = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
-let state, track;
+let state, track, name;
 
 const download = y => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([T.markdown(state.notes.years[y], y)], {type:'text/markdown'})); a.download = `tax-report-${y}.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 const years = () => Object.keys(state.notes.years).filter(y => T.RULES[y]).sort().reverse();
 function yearCards(){
   const cards = years().filter(y => state.notes.years[y].built).map(y => {
-    const d = state.notes.years[y], c = T.compute(d, y), q = T.quests(d, y), open = q.filter(x => !x.done), seen = (d.pagesSeen || []).length, all = d.pagesTotal || 0;
-    return `<div class="card"><h3>${y}</h3><span class="mute">${c.refund == null ? 'Tax for the year' : c.refund >= 0 ? 'Estimated refund' : 'Estimated extra payment'}</span>
-      <span class="big">${eur(c.refund == null ? c.due : Math.abs(c.refund))}</span><span>Your deductions are worth <b>${eur(T.loot(d, y))}</b>. Quests ${q.length - open.length}/${q.length}.</span>
-      ${all ? `<div class="prog"><i style="width:${pct(seen, all)}%"></i></div><small class="mute">Interview: ${Math.min(seen, all)} of ${all} pages seen</small>` : ''}
-      ${open.length ? `<ul>${open.slice(0, 3).map(x => `<li>${esc(x.title)}</li>`).join('')}</ul>` : ''}<div class="row"><button data-md="${y}">Download report</button></div></div>`;
+    const d = state.notes.years[y], c = T.compute(d, y), q = T.quests(d, y), open = q.filter(x => !x.done), all = d.pagesTotal || 0, seen = pct((d.pagesSeen || []).length, all);
+    const metric = (v, label) => `<div class="metric"><strong>${v}</strong><span>${label}</span></div>`;
+    return `<div class="card"><div class="cardhead"><div><span class="eyebrow">Tax year</span><h2>${y}</h2></div><span class="tag ${open.length || seen < 100 ? '' : 'gray'}">${open.length || seen < 100 ? 'In progress' : 'Complete'}</span></div>
+      <div class="metrics">${metric(eur(c.refund == null ? c.due : Math.abs(c.refund)), c.refund == null ? 'Tax for the year' : c.refund >= 0 ? 'Estimated refund' : 'Estimated extra payment')}
+        ${metric(eur(T.loot(d, y)), 'Your deductions are worth')}${metric(open.length, 'Open tasks')}${metric(all ? seen + '%' : '–', 'Interview pages seen')}</div>
+      <div class="prog"><i style="width:${seen}%"></i></div><div class="cardhead"><a class="go" href="/interview.html">Open the ${y} return →</a><button data-md="${y}">Download report</button></div></div>`;
   }).join('');
   return `<div class="years">${cards || '<div class="card"><h3>No report yet</h3><p>Start the interview. It begins with your yearly salary statement.</p></div>'}</div>`;
 }
 const deadlines = () => { const today = new Date().toLocaleDateString('sv');
-  return `<section class="sec"><h2>Deadlines</h2><div class="box"><table><tbody>${DEADLINES.filter(d => d[0] >= today).slice(0, 4).map(d => `<tr><td>${d[1]}</td><td class="n">${date(d[0])}</td></tr>`).join('')}</tbody></table></div></section>`; };
+  return `<div class="card"><h2>Upcoming deadlines</h2><div>${DEADLINES.filter(d => d[0] >= today).slice(0, 3).map((d, i) => `<div class="task"><span class="check">${i ? '•' : '!'}</span><div><b>${date(d[0])}</b><small>${d[1]}</small></div></div>`).join('')}</div></div>`; };
 function parts(){
   return `<div class="cats">${track.parts.map(p => { const r = p.sections.filter(s => s.ready), d = r.reduce((a, s) => a + s.done, 0), t = r.reduce((a, s) => a + s.tasks, 0);
     return `<div class="cat"><div class="ch"><span class="L">${esc(p.letter)}</span><div><h3>${esc(p.title)}</h3><small class="mute">${r.length ? `${r.filter(s => s.tasks && s.done >= s.tasks).length} of ${r.length} sections done` : 'coming later'}</small></div></div>
@@ -32,12 +33,13 @@ const next = () => { const r = track.parts.flatMap(p => p.sections.filter(s => s
   return r.find(s => s.id === track.last && s.done < s.tasks) || r.find(s => s.done < s.tasks); };
 
 const VIEWS = {
-  '': () => { const n = next(), built = years().filter(y => state.notes.years[y].built);
-    return `<section class="hero"><div class="k">Your tax assistant</div><h1>${built.length ? 'Continue your ' + built[0] + ' return' : 'Find out what you get back'}</h1>
-      <p>Answer the questions page by page; the estimate updates as you type.</p><a href="/interview.html"><button>${built.length ? 'Continue the interview' : 'Start the interview'}</button></a></section>
-    <section class="sec"><h2>Your tax years <a href="#years">All</a></h2>${yearCards()}</section>
-    ${n ? `<section class="sec"><h2>Continue learning <a href="#lessons">All lessons</a></h2><a class="stat" href="/t/taximon/#${esc(n.id)}"><span class="ic">${esc(n.part.letter)}</span><span><small>${n.done} of ${n.tasks} tasks done</small><b>${esc(n.title)}</b></span></a></section>` : ''}
-    ${deadlines()}<p class="note">Estimates for learning, not tax or investment advice.</p>`; },
+  '': () => { const n = next(), built = years().filter(y => state.notes.years[y].built), hour = new Date().getHours();
+    const hi = hour < 5 ? 'Good night' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+    return `<div class="head"><span class="eyebrow">${hi}, ${esc(name)}</span><h1>Your tax overview</h1><p>One clear step at a time. Your records stay on this computer.</p></div>
+    <section class="banner"><div><span class="tag">${built.length ? 'RETURN IN PROGRESS' : 'GET STARTED'}</span><h2>${built.length ? 'Continue your ' + built[0] + ' tax return' : 'Find out what you get back'}</h2>
+      <p>Answer the questions page by page. The estimate updates as you type.</p><a class="btn main" href="/interview.html">${built.length ? 'Continue the interview' : 'Start the interview'} →</a></div><div class="art" aria-hidden="true">▤</div></section>
+    <section><div class="sechead"><h2>Your tax years</h2><a href="#years">View all years →</a></div>${yearCards()}</section>
+    <div class="two">${n ? `<div class="card"><div class="cardhead"><h2>Next lesson</h2><span class="tag gray">${esc(n.part.title)}</span></div><h3>${esc(n.title)}</h3><div class="line"><span>${n.done} of ${n.tasks} tasks done</span><b>${pct(n.done, n.tasks)}%</b></div><div class="prog"><i style="width:${pct(n.done, n.tasks)}%"></i></div><a class="go" href="/t/taximon/#${esc(n.id)}">Continue learning →</a></div>` : ''}${deadlines()}</div>`; },
   years: () => `<section class="sec"><h2>Tax years <a href="/interview.html">Open the interview</a></h2>${yearCards()}</section><div class="row"><a class="btn" href="/t/taximon/#s09">Short form</a><button id="print">Print / PDF</button></div>${deadlines()}`,
   lessons: () => `<section class="sec"><h2>Lessons <a href="/t/taximon/">Open the book</a></h2>${parts()}</section>`,
   documents: () => `<section class="sec"><h2>Documents to collect</h2>${years().map(y => { const d = state.notes.years[y];
@@ -58,7 +60,7 @@ async function read(){
   const r = await fetch('/t/taximon/api/state'); if(!r.ok) throw new Error('status ' + r.status);
   const s = await r.json() || {}; s.done = s.done || {}; s.notes = s.notes || {}; s.notes.years = s.notes.years || {}; return s;
 }
-async function load(){ const [s, shell] = await Promise.all([read(), window.Shell.load]); state = s; track = shell.track; render(); }
+async function load(){ const [s, shell] = await Promise.all([read(), window.Shell.load]); state = s; track = shell.track; name = shell.home.name; render(); }
 const fail = e => { main.textContent = 'Could not load your data: ' + e.message; };
 load().catch(fail);
 addEventListener('hashchange', () => { if(state) render(); });

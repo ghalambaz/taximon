@@ -36,6 +36,9 @@ I asked HR which of these my employer offers.
 **You know what to ask HR.**
 :::
 
+## Tips
+- A raise paid as a tax-free benefit can be worth more than the same gross amount.
+
 ## The law behind this section
 
 - [§ 3 EStG](/laws.html#estg/3)

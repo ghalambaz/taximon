@@ -15,6 +15,11 @@ You want to know whether your way to work counts. You open [§ 9 EStG](/laws.htm
 ## What is missing
 This library has federal statutes and ordinances. It does not have BMF letters, court rulings or state laws.
 
+## Tips
+- Read the law text after the explanation, one sentence number at a time.
+- Check the date: rules change every year.
+- Words like "höchstens" (at most) and "mindestens" (at least) change the meaning.
+
 === procedure
 # You and the tax office
 
@@ -38,6 +43,11 @@ Your assessment arrives and the office did not accept your laptop. You write wit
 ## What the law text does not tell you
 It does not say which proof a particular office will ask for. Keep invoices and bank statements anyway.
 
+## Tips
+- Put the objection deadline in your calendar the day the assessment arrives.
+- File even without all proof and add it later if the office asks.
+- Compare the assessment with your return line by line.
+
 === income
 # Who pays income tax, and on what
 
@@ -57,6 +67,10 @@ You earn 45,000 euros salary and have 2,000 euros of job costs. Your employment 
 
 ## What the law text does not tell you
 § 2 gives the order of calculation but not the amounts. Those are spread over many paragraphs, which the next chapters collect.
+
+## Tips
+- Ask first which of the seven kinds a payment belongs to; the rules follow from that.
+- A gain is not always income: private items follow their own rule.
 
 === tariff
 # The tax rate
@@ -81,6 +95,10 @@ The Solidaritätszuschlag is charged only above a threshold: for 2026, only when
 ## What is missing
 Church tax is governed by state laws, which are not in this library. It is usually 8 or 9 percent of the income tax, depending on the state.
 
+## Tips
+- Estimate savings with your marginal rate, never with the full amount of the cost.
+- Earning more never leaves you with less because of the income tax rate alone.
+
 === work
 # Working as an employee
 
@@ -97,8 +115,20 @@ The usual items are the way to work, at 0.38 euros for each kilometre of the one
 ## Example
 You travel 30 km to the office on 180 days, so the way to work counts 30 × 180 × 0.38 = 2,052 euros. You also work 40 days at home, which adds 240 euros. With 2,292 euros you are 1,062 euros above the free amount. At a marginal rate of about 30 percent, that saves roughly 320 euros.
 
+## Counting your days
+Start with the weekdays of the year and subtract holidays, vacation, sick days and training days. In 2025 there are 261 weekdays and 252 after the nationwide holidays. In 2026 there are 261 weekdays and 254 after the nationwide holidays. Your state may add more holidays. A day counts either for the way to work or as a home day, normally not both.
+
+## Proof, and what happens with a wrong number
+Some amounts are accepted without receipts. The 1,230 euro allowance is law. About 110 euros for work equipment and 16 euros for a bank account are only common office practice, so the office may still ask. Keep a list of your office and home days.
+
+If you notice a mistake after filing, correct it. If it made your tax too low, you must report it ([§ 153 AO](/laws.html#ao_1977/153)). Deliberately false numbers are tax evasion ([§ 370 AO](/laws.html#ao_1977/370)).
+
 ## What the law text does not tell you
 Whether an item is mainly for work depends on your facts. Guidance and court rulings decide many borderline cases, and they are not in this library.
+
+## Tips
+- Note office and home days once a week.
+- Bring costs into one year when that lifts you above 1,230 euros.
 
 === personal
 # Personal deductions
@@ -120,6 +150,10 @@ A craftsman charges 2,000 euros for labour. You transfer the money and your tax 
 ## What is missing
 The law does not list every medical cost that counts. A prescription or a medical certificate is often the deciding proof.
 
+## Tips
+- Pay craftsmen and childcare by bank transfer.
+- Collect medical receipts all year, then decide whether they are worth claiming.
+
 === family
 # Family
 
@@ -139,6 +173,10 @@ A parent receives Elterngeld for half a year and a salary for the other half. No
 
 ## What is missing
 State family benefits and local childcare fee rules are not covered.
+
+## Tips
+- Apply for Kindergeld soon after a birth; back payment is limited.
+- Plan for an extra tax payment in a year with Elterngeld.
 
 === social
 # Social insurance and pensions
@@ -163,6 +201,10 @@ Laws on minimum wage, dismissal protection, sick pay and part-time work are in t
 ## What is missing
 Contribution rates and ceilings are set partly by yearly regulations and by each health insurer. Check your payslip for your own figures.
 
+## Tips
+- Check once a year what your employer adds to a company pension.
+- Read your yearly pension information letter.
+
 === invest
 # Saving and investing
 
@@ -185,6 +227,10 @@ You earn 3,000 euros of interest. After the 1,000 euro allowance, 2,000 euros ar
 ## What the law text does not tell you
 Whether an investment is a good one. Tax is only one part of the return.
 
+## Tips
+- Split the saver's allowance across your banks so none of it is unused.
+- Keep the yearly tax certificates.
+
 === property
 # Property, gifts and inheritance
 
@@ -204,6 +250,10 @@ A parent gives a child 300,000 euros today and another 300,000 euros eleven year
 
 ## What is missing
 State rates for Grunderwerbsteuer and local Grundsteuer multipliers are not in this library.
+
+## Tips
+- Plan large gifts early, because the allowance renews only every ten years.
+- Ask a notary before signing anything about property.
 
 === business
 # Working for yourself
@@ -225,6 +275,10 @@ A freelance developer receives 60,000 euros and pays 10,000 euros of business co
 ## What is missing
 Each municipality sets its own trade tax multiplier (Hebesatz), which is not in this library.
 
+## Tips
+- Keep a separate bank account for the business.
+- Set money aside for tax from every invoice.
+
 === vat
 # Value added tax
 
@@ -244,6 +298,10 @@ You sell a service for 1,000 euros and add 190 euros of VAT. You bought a tool f
 
 ## What the law text does not tell you
 Sales across borders follow detailed rules about where a service counts as performed. Ask an advisor before your first foreign customer.
+
+## Tips
+- Never treat the VAT you collect as your own money.
+- Check the small business limits before the year ends.
 
 === company
 # Companies
@@ -265,6 +323,10 @@ A company mostly helps when profits stay inside it. It does not lower the tax on
 ## What is missing
 Treatment of hidden distributions and many group rules rest heavily on court rulings, which are not here.
 
+## Tips
+- Compare the total tax at both levels, not the company rate alone.
+- Count accounting and notary costs before founding.
+
 === abroad
 # Across borders
 
@@ -282,6 +344,10 @@ You move to Germany in July. You declare the German income, and income from befo
 ## What is missing
 The treaties are listed in the law book only where their German title mentions taxes, and EU law is not included. Cross-border cases are a good reason to see an advisor.
 
+## Tips
+- Keep a record of the days you spend in each country.
+- Check the treaty with that country before assuming anything.
+
 === others
 # Other taxes
 
@@ -296,6 +362,10 @@ Your car insurance invoice shows a separate line for insurance tax. The insurer 
 ## Where to find them
 The appendix lists every law in the library. Many entries in the "other taxes" group are old, technical or treaties, and this book does not explain them one by one.
 
+## Tips
+- Most of these are already in the price; you rarely have to act.
+- Register or deregister a vehicle promptly.
+
 === missing
 # What this book does not cover
 
@@ -309,6 +379,10 @@ Honest limits are part of learning. Keep this list in mind.
 - Many laws in the appendix, which are listed but not explained.
 
 This book is a learning aid written with AI help. No tax advisor or lawyer has reviewed it. Check the linked text, and ask a Steuerberater when the amount or the risk is large.
+
+## Tips
+- When the amount or the risk is large, pay for one hour with a Steuerberater.
+- Note your questions and documents before the meeting.
 
 === all
 # Appendix: every law in the library

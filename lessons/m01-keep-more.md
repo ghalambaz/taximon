@@ -52,6 +52,9 @@ The return is **your assumption**, not a promise. Investments can lose value. Ta
 **Your first lever map:** deduct, shelter, delay, wait.
 :::
 
+## Tips
+- Claim what you are owed before looking for investments.
+
 ## The law behind this section
 
 - [§ 42 AO](/laws.html#ao_1977/42): Missbrauch von rechtlichen Gestaltungsmöglichkeiten

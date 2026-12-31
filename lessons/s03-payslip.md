@@ -55,6 +55,9 @@ I know my tax class.
 **You can read your statement:** these numbers go into your report in section 9.
 :::
 
+## Tips
+- Check tax class and church tax on every new payslip year.
+
 ## The law behind this section
 
 - [§ 38 EStG](/laws.html#estg/38): Erhebung der Lohnsteuer

@@ -27,6 +27,9 @@ Score 12 or more and press **Claim the trophy**.
 **Trophy:** you know where each receipt goes.
 :::
 
+## Tips
+- Ask HR for a list of tax-free benefits before your next salary talk.
+
 ## The law behind this section
 
 - [§ 9 EStG](/laws.html#estg/9): Werbungskosten

@@ -44,6 +44,9 @@ Married couples filing together: the tax is twice the tax on half of the joint i
 **Your power level:** you can now price every deduction.
 :::
 
+## Tips
+- Use your marginal rate to judge whether a cost is worth tracking.
+
 ## The law behind this section
 
 - [§ 2 EStG](/laws.html#estg/2): Umfang der Besteuerung, Begriffsbestimmungen

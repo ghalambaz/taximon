@@ -56,6 +56,9 @@ I know where to compare: my report next to the Bescheid, within one month.
 **You can file:** forms, send, keep receipts, check the answer.
 :::
 
+## Tips
+- Register for ELSTER early; the access code arrives by post and takes days.
+
 ## The law behind this section
 
 - [§ 122 AO](/laws.html#ao_1977/122): Bekanntgabe des Verwaltungsakts

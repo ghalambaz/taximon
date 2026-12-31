@@ -44,6 +44,9 @@ I put this year's insurance statements and donation receipts in one folder.
 **Your folder exists:** the documents for special expenses are in one place.
 :::
 
+## Tips
+- Copy insurance figures from the wage statement; do not estimate when you have them.
+
 ## The law behind this section
 
 - [§ 10 EStG](/laws.html#estg/10)

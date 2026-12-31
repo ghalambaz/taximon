@@ -54,6 +54,9 @@ I noted which of these apply to me: children, medical bills, household work, non
 **Three more places to find money:** home bonus, medical costs, family.
 :::
 
+## Tips
+- Pay childcare and craftsmen by bank transfer and keep the invoice.
+
 ## The law behind this section
 
 - [§ 35a EStG](/laws.html#estg/35a): Steuerermäßigung bei Aufwendungen für haushaltsnahe Beschäftigungsverhältnisse, haushaltsnahe Dienstleistungen und Handwerkerleistungen

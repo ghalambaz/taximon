@@ -37,6 +37,9 @@ Keeping income hidden, fake invoices or a fake home abroad are crimes, not lever
 **Your lever list is saved.** Look at it again when your life changes.
 :::
 
+## Tips
+- Pick two levers this year and finish them before starting more.
+
 ## The law behind this section
 
 - [§ 35a EStG](/laws.html#estg/35a): Steuerermäßigung bei Aufwendungen für haushaltsnahe Beschäftigungsverhältnisse, haushaltsnahe Dienstleistungen und Handwerkerleistungen

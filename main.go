@@ -33,7 +33,19 @@ func main() {
 	open := flag.Bool("open", false, "open the app window")
 	update := flag.Bool("update-laws", false, "download the current tax laws, then exit")
 	model := flag.String("model", "claude-opus-5-6", "default Claude model (the AI settings page overrides it)")
+	restart := flag.Bool("restart", false, "replace a Taximon that is already running")
+	stop := flag.Bool("stop", false, "stop the running Taximon, then exit")
 	flag.Parse()
+	url := "http://" + *addr
+	if *stop {
+		if !running(url) {
+			log.Print("Taximon is not running.")
+			return
+		}
+		check(stopRunning(url))
+		log.Print("Taximon stopped.")
+		return
+	}
 
 	user, err := os.UserHomeDir()
 	check(err)
@@ -50,8 +62,15 @@ func main() {
 		check(adv.update())
 		return
 	}
-	url := "http://" + *addr
+	if *restart && running(url) {
+		check(stopRunning(url))
+	}
 	listener, err := net.Listen("tcp", *addr)
+	// a copy that was just stopped needs a moment to let go of the address
+	for i := 0; err != nil && *restart && i < 30; i++ {
+		time.Sleep(100 * time.Millisecond)
+		listener, err = net.Listen("tcp", *addr)
+	}
 	if err != nil {
 		if *open && running(url) {
 			openWindow(url)
@@ -71,7 +90,9 @@ func main() {
 	app.Routes(adv.routes)
 	app.Routes(ai.routes)
 	app.Routes((&chats{path: filepath.Join(home, "chats.json")}).routes)
+	server := &http.Server{}
 	app.Routes(func(m *http.ServeMux) {
+		m.HandleFunc("POST /api/quit", stopHandler(server))
 		m.HandleFunc("GET /api/taximon", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "taximon") })
 	})
 
@@ -83,7 +104,13 @@ func main() {
 	if local(*addr) {
 		handler = onlyLocalNames(handler)
 	}
-	check(http.Serve(listener, handler))
+	server.Handler = handler
+	if err := server.Serve(listener); !errors.Is(err, http.ErrServerClosed) {
+		check(err)
+	}
+	// Serve returns as soon as stopping begins; give open requests a moment
+	time.Sleep(300 * time.Millisecond)
+	log.Print("Taximon stopped.")
 }
 
 // install writes the lessons built into this program over the old ones.
