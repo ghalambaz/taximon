@@ -46,6 +46,10 @@ const HINTS = {
   trainerPay: () => '<p>Ask the club for a written statement. The tax-free limit applies to part-time work for charities or public bodies.</p>',
   otherIncome: () => '<p>From €256 on, the whole amount is taxed (§ 22 no. 3 EStG).</p>',
   rentCosts: () => '<p>Land is not depreciated, only the building. Keep invoices and the loan statement.</p>',
+  shareLoss: () => '<p>To offset a loss at one bank against gains at another, ask the losing bank for a loss certificate (Verlustbescheinigung) by 15 December (§ 43a EStG). Unused losses carry forward.</p>',
+  foreignTax: () => '<p>Use the figure on your broker\'s statement. Tax above the treaty rate is reclaimed from the foreign country, not credited here (§ 32d (5) EStG).</p>',
+  salesLoss: () => '<p>Keep a full trade export from every app: date, amount, price in euros. Unused losses can go back one year or forward (§ 23 (3) EStG).</p>',
+  lossPrev: () => '<p>Only a loss the office has formally recorded counts. Look for the loss notice from the earlier year (§ 10d EStG).</p>',
   gross: () => '<p>Copy the figure from your wage statement; the office receives the same data from your employer, so a typo shows up.</p>'
 };
 /* one short tip at the top of each page */
@@ -70,6 +74,9 @@ const PAGE_TIPS = {
   'Private sales':'Include losses too: they can reduce gains of the same kind.',
   'Side income':'Keep income and costs in one simple list.',
   'Rented property':'Count money in the year it was paid or received.',
+  'Your partner: salary':'Use your partner\'s own statement, not an estimate.',
+  'Your partner: job costs':'The €1,230 allowance applies to each of you separately.',
+  'Losses from earlier years':'A carried loss lowers taxable income before private deductions.',
   'Your documents':'Keep everything at least until the assessment is final, better for several years.'
 };
 /* a warning when office and home days together cannot be right */

@@ -70,37 +70,52 @@ function jobCosts(d, year){
 
 /* answers of a topic that was unticked in the interview do not count */
 const TOPICS = {has_home:['homeDays'], has_trips:['days24','daysPart','bizKm','tripPaid'], has_second:['dhRent','dhMonths','dhKm','dhTrips'], has_replace:['replacement'],
-  has_capital:['interest','shares','funds','capPaid'], has_sales:['salesGain'], has_side:['trainerPay','volunteerPay','sideProfit','otherIncome'], has_rent:['rentIncome','rentCosts'],
+  has_capital:['interest','dividends','shares','funds','shareLoss','fundLoss','otherLoss','shareLossPrev','capLossPrev','foreignTax','capPaid'], has_sales:['salesGain','salesLoss','salesLossPrev'], has_loss:['lossPrev'], has_side:['trainerPay','volunteerPay','sideProfit','otherIncome'], has_rent:['rentIncome','rentCosts'],
   has_health:['medical','gdb','pGdb','careLevel','survivor'], has_support:['alimony','support','supportedIncome']};
 function counted(d){
   const x = {...d};
   for(const [topic, keys] of Object.entries(TOPICS)) if(x[topic] === false) keys.forEach(k => delete x[k]);
   return x;
 }
+/* a spouse has the same job questions under p-names: km -> pKm */
+const pName = k => 'p' + k[0].toUpperCase() + k.slice(1);
+const JOB_KEYS = ['km','officeDays','travelMoney','homeDays','equipment','phone','training','moving','other','account','union','dhRent','dhMonths','dhKm','dhTrips','days24','daysPart','bizKm','tripPaid'];
+const spouse = d => Object.fromEntries(JOB_KEYS.map(k => [k, d[pName(k)]]));
 function compute(d, year){
   d = counted(d);
   const r = RULES[year], married = d.status === 'married', kids = Math.floor(n(d.kids));
   const gross = n(d.gross), pGross = married ? n(d.pGross) : 0;
   const jc = jobCosts(d, year);
-  const wk = gross ? Math.max(LUMP, jc.sum) : 0, pwk = pGross ? Math.max(LUMP, n(d.pCosts)) : 0;
-  const union = r.unionExtra ? n(d.union) : 0;
+  const wk = gross ? Math.max(LUMP, jc.sum) : 0;
+  const s = married ? d : {}, pjc = jobCosts(married ? spouse(d) : {}, year), pwk = pGross ? Math.max(LUMP, pjc.sum + n(d.pCosts)) : 0;
+  const union = r.unionExtra ? n(d.union) + n(s.pUnion) : 0;
   const relief = d.status === 'single' && d.alone && kids ? 4260 + 240 * (kids - 1) : 0;
   /* income without wage tax */
-  const trainer = Math.max(0, n(d.trainerPay) - r.uebung), volunteer = Math.max(0, n(d.volunteerPay) - r.ehrenamt);
-  const sales = n(d.salesGain) >= 1000 ? n(d.salesGain) : 0, small = n(d.otherIncome) >= 256 ? n(d.otherIncome) : 0;
+  const trainer = Math.max(0, n(d.trainerPay) - r.uebung) + Math.max(0, n(s.pTrainerPay) - r.uebung), volunteer = Math.max(0, n(d.volunteerPay) - r.ehrenamt) + Math.max(0, n(s.pVolunteerPay) - r.ehrenamt);
+  /* § 23 (3) EStG: losses only against private sales; the €1,000 limit is tested on this year's total */
+  const yearSales = n(d.salesGain) - n(d.salesLoss), taxedSales = yearSales >= 1000 ? yearSales : 0;
+  const sales = Math.max(0, taxedSales - n(d.salesLossPrev));
+  const salesLossLeft = Math.max(0, -yearSales) + Math.max(0, n(d.salesLossPrev) - taxedSales);
+  const small = n(d.otherIncome) >= 256 ? n(d.otherIncome) : 0;
   const rent = signed(d.rentIncome) - n(d.rentCosts);
   let side = trainer + volunteer + signed(d.sideProfit) + rent + sales + small;
   /* § 46 (3), (5) EStG: up to €410 of side income stays free for employees, phased out up to €820 */
-  if(gross && side > 0) side -= side <= 410 ? side : Math.max(0, 820 - side);
-  const total = Math.max(0, gross - Math.min(wk, gross) - union + pGross - Math.min(pwk, pGross) - relief + side);
+  if((gross || pGross) && side > 0) side -= side <= 410 ? side : Math.max(0, 820 - side);
+  const sum = gross - Math.min(wk, gross) - union + pGross - Math.min(pwk, pGross) - relief + side;
+  const total = Math.max(0, sum);
+  /* § 10d (2) EStG: a loss from earlier years comes off before the private deductions (first €1m in full) */
+  const lossUsed = Math.min(n(d.lossPrev), total, 1000000), lossLeft = n(d.lossPrev) - lossUsed + Math.max(0, -sum);
 
-  /* social insurance: line 23, 25, 26, 27 of the Lohnsteuerbescheinigung; estimated when empty */
-  const est = (rate, cap) => rate * (Math.min(gross, cap) + Math.min(pGross, cap));
-  const estimated = !n(d.pension) && !n(d.health);
-  const pension = n(d.pension) || est(0.093, r.bbgP);
-  const health = n(d.health) || est(0.0875, r.bbgH);
-  const care = n(d.care) || est(kids ? 0.018 : 0.024, r.bbgH);
-  const unemp = n(d.unemp) || est(0.013, r.bbgP);
+  /* social insurance: line 23, 25, 26, 27 of the Lohnsteuerbescheinigung; estimated when empty.
+     With the spouse's own lines filled in, each person is estimated separately. */
+  const both = !!(n(s.pPension) || n(s.pHealth));
+  const line = (key, rate, cap) => both ? (n(d[key]) || rate * Math.min(gross, cap)) + (n(d[pName(key)]) || rate * Math.min(pGross, cap))
+    : n(d[key]) || rate * (Math.min(gross, cap) + Math.min(pGross, cap));
+  const estimated = !n(d.pension) && !n(d.health) && !both;
+  const pension = line('pension', 0.093, r.bbgP);
+  const health = line('health', 0.0875, r.bbgH);
+  const care = line('care', kids ? 0.018 : 0.024, r.bbgH);
+  const unemp = line('unemp', 0.013, r.bbgP);
   const cap = r.pensionCap * (married ? 2 : 1);
   const oldAge = Math.max(0, Math.min(cap, 2 * pension + n(d.ruerup)) - pension);
   const basic = 0.96 * health + care, room = married && pGross ? 3800 : 1900;
@@ -108,7 +123,7 @@ function compute(d, year){
 
   const donations = Math.min(n(d.donations), 0.2 * total);
   const childcare = Math.min(0.8 * n(d.childcare), 4800 * kids);
-  const special = Math.max(married ? 72 : 36, donations + childcare + n(d.churchPaid));
+  const special = Math.max(married ? 72 : 36, donations + childcare + n(d.churchPaid) + n(s.pChurch));
   const education = Math.min(n(d.ownEducation), 6000);
   const school = Math.min(0.3 * n(d.schoolFees), 5000 * kids);
   const alimony = Math.min(n(d.alimony), 13805);
@@ -122,9 +137,9 @@ function compute(d, year){
   const support = Math.max(0, Math.min(n(d.support), r.gf) - Math.max(0, n(d.supportedIncome) - 624));
   const kidsAway = 1200 * Math.min(n(d.kidsAway), kids);
   const lumps = disability + caring + (d.survivor ? 370 : 0) + support + kidsAway;
-  const zve = Math.max(0, total - vorsorge - special - moreSpecial - extraordinary - lumps);
+  const zve = Math.max(0, total - lossUsed - vorsorge - special - moreSpecial - extraordinary - lumps);
 
-  const extra = n(d.replacement);
+  const extra = n(d.replacement) + n(s.pReplacement);
   let tax = incomeTax(zve, year, married, extra), kfbUsed = false, clawback = 0, base = tax;
   if(kids){
     const share = married ? 1 : 0.5;
@@ -145,13 +160,14 @@ function compute(d, year){
   let capDue = cap0.tax, favourable = false;
   if(cap0.taxable){
     const t = incomeTax(zve + cap0.taxable, year, married, extra) - incomeTax(zve, year, married, extra);
-    const asIncome = t * (1 + rate + (t && base > r.soli * (married ? 2 : 1) ? 0.055 : 0));
+    const asIncome = Math.max(0, t - cap0.credit) * (1 + rate + (t && base > r.soli * (married ? 2 : 1) ? 0.055 : 0));
     if(asIncome < capDue){ capDue = asIncome; favourable = true; }
   }
   const due = tax - used35 + clawback + soliDue + churchDue + capDue;
-  const paid = n(d.lst) + n(d.soliPaid) + n(d.churchPaid) + n(d.capPaid);
+  const paid = n(d.lst) + n(d.soliPaid) + n(d.churchPaid) + n(d.capPaid) + n(s.pLst) + n(s.pSoli) + n(s.pChurch);
   return {year, gross, total, jc, wk, union, relief, vorsorge, special, extraordinary, own, zve, tax, used35, b35,
-          soliDue, churchDue, clawback, kfbUsed, due, paid, side, moreSpecial, lumps, partyRed: renting35, capDue, favourable, refund: paid ? paid - due : null, estimated};
+          soliDue, churchDue, clawback, kfbUsed, due, paid, side, moreSpecial, lumps, partyRed: renting35, capDue, favourable, refund: paid ? paid - due : null, estimated,
+          lossUsed, lossLeft, salesLossLeft, shareLossLeft: cap0.shareLossLeft, capLossLeft: cap0.lossLeft};
 }
 
 /* what your own deductions are worth: the same year with only what the office does without you */
@@ -159,7 +175,7 @@ function loot(d, year){
   const bare = {...d};
   ['km','officeDays','homeDays','equipment','phone','training','moving','other','account','union','pCosts','ruerup','insurance',
    'donations','childcare','medical','household','craftsmen','minijob','travelMoney',
-   'dhRent','dhMonths','dhKm','dhTrips','days24','daysPart','bizKm','tripPaid','ownEducation','schoolFees','alimony','party','gdb','pGdb','careLevel','survivor','support','kidsAway'].forEach(k => delete bare[k]);
+   ...JOB_KEYS.map(pName),'dhRent','dhMonths','dhKm','dhTrips','days24','daysPart','bizKm','tripPaid','ownEducation','schoolFees','alimony','party','gdb','pGdb','careLevel','survivor','support','kidsAway'].forEach(k => delete bare[k]);
   return Math.max(0, compute(bare, year).due - compute(d, year).due);
 }
 function quests(d, year){
@@ -181,12 +197,19 @@ function grow(monthly, refund, years, pct){
   const m = n(monthly) + n(refund) / 12, months = Math.round(n(years) * 12), r = Math.pow(1 + n(pct) / 100, 1/12) - 1;
   return {paid: m * months, value: r ? m * (Math.pow(1 + r, months) - 1) / r : m * months};
 }
-/* flat tax on capital income (2026); church: 0, 8 or 9 */
+/* flat tax on capital income; church: 0, 8 or 9.
+   § 20 (6) EStG: losses from selling shares only reduce gains from selling shares; other capital losses reduce any
+   capital income; what is left is carried forward. Equity funds: 30% of gains and of losses is left out.
+   § 32d (1), (5): creditable foreign tax reduces the German tax. */
 function capitalTax(d){
   const free = d.status === 'married' ? 2000 : 1000;
-  const taxable = Math.max(0, n(d.interest) + n(d.shares) + 0.7 * n(d.funds) - free);
-  const k = n(d.church) / 100, flat = taxable / (4 + k);
-  return {taxable, tax: flat * (1.055 + k), freeLeft: Math.max(0, free - n(d.interest) - n(d.shares) - 0.7 * n(d.funds))};
+  const shareNet = n(d.shares) - n(d.shareLoss) - n(d.shareLossPrev);
+  const otherNet = n(d.interest) + n(d.dividends) + 0.7 * (n(d.funds) - n(d.fundLoss)) - n(d.otherLoss) - n(d.capLossPrev);
+  const income = Math.max(0, shareNet) + otherNet;
+  const taxable = Math.max(0, income - free);
+  const k = n(d.church) / 100, credit = Math.min(n(d.foreignTax), taxable / 4), flat = Math.max(0, taxable - 4 * credit) / (4 + k);
+  return {taxable, credit, tax: flat * (1.055 + k), freeLeft: Math.max(0, free - Math.max(0, income)),
+    shareLossLeft: Math.max(0, -shareNet), lossLeft: Math.max(0, -income)};
 }
 
 const Core = {LUMP, grow, capitalTax, RULES, tariff, incomeTax, soli, ownShare, commute, jobCosts, compute, loot, quests};

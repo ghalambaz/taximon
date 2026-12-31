@@ -16,7 +16,7 @@ stop: build ## stop the running app
 	./taximon -stop
 
 test:
-	node test/tax.test.js && node test/hints.test.js && go vet ./... && go test ./...
+	node test/tax.test.js && node test/hints.test.js && node test/loss.test.js && go vet ./... && go test ./...
 
 install: build ## copy to ~/.local/bin and add it to the app menu
 	mkdir -p $(PREFIX)/bin $(PREFIX)/share/applications $(PREFIX)/share/icons/hicolor/scalable/apps

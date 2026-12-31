@@ -28,9 +28,20 @@ const PAGES = [
     q('has_energy','I did energy renovation on my own home','','yes'), q('has_loss','I have a loss carried over from an earlier year','','yes')]},
   {title:'Your salary', form:'Anlage N', when: d => d.has_job, intro:'Copy the numbers from your Lohnsteuerbescheinigung. With two employers, add them up.', qs:[
     q('gross','Line 3: gross salary'), q('lst','Line 4: wage tax'), q('soliPaid','Line 5: solidarity surcharge'), q('churchPaid','Line 6: church tax'),
-    q('travelMoney','Line 17: tax-free or flat-taxed travel money from the employer'),
-    q('pGross','Partner: gross salary','Add your partner’s taxes and insurance to the lines above and below.','money', married),
-    q('pCosts','Partner: job costs','','money', married)]},
+    q('travelMoney','Line 17: tax-free or flat-taxed travel money from the employer')]},
+  {title:'Your partner: salary', form:'Anlage N (partner)', when: married, intro:'Your partner’s own wage statement. Leave everything empty if your partner had no salary. If you typed both people’s amounts together on your own pages earlier, do not type them again here.', qs:[
+    q('pGross','Line 3: gross salary'), q('pLst','Line 4: wage tax'), q('pSoli','Line 5: solidarity surcharge'), q('pChurch','Line 6: church tax'),
+    q('pTravelMoney','Line 17: travel money from the employer'),
+    q('pPension','Line 23: pension insurance share'), q('pHealth','Line 25: health insurance'), q('pCare','Line 26: care insurance'), q('pUnemp','Line 27: unemployment insurance'),
+    q('pReplacement','Elterngeld, unemployment money, sick or short-time money')]},
+  {title:'Your partner: job costs', form:'Anlage N (partner)', when: married, qs:[
+    q('pKm','Distance to work, one way (km)','','num'), q('pOfficeDays','Days at the workplace','','num'), q('pHomeDays','Days worked only at home','€6 a day, at most 210 days.','num'),
+    q('pEquipment','Work equipment'), q('pPhone','Phone and internet bills for the year','20% counts, at most €240.'),
+    q('pTraining','Courses, books, job applications'), q('pMoving','Move because of work'), q('pUnion','Union or association fees'), q('pAccount','Add the €16 bank account fee','','yes'),
+    q('pOther','Other job costs'), q('pCosts','Further job costs as one total','Anything not asked above.'),
+    q('pDays24','Business trips: full days away','€28 each.','num'), q('pDaysPart','Business trips: part days','€14 each.','num'), q('pBizKm','Own car on business (km)','','num'), q('pTripPaid','Paid back by the employer'),
+    q('pDhRent','Second home: monthly cost','At most €1,000.'), q('pDhMonths','Second home: months','','num'), q('pDhKm','Second home: distance to main home (km)','','num'), q('pDhTrips','Trips home','','num'),
+    q('pTrainerPay','Trainer or carer pay for a club or charity'), q('pVolunteerPay','Other volunteer allowance')]},
   {title:'Insurance from your payslip', form:'Anlage Vorsorgeaufwand', when: d => d.has_job, intro:'Leave empty and they are estimated.', qs:[
     q('pension','Line 23: your pension insurance share'), q('health','Line 25: health insurance'), q('care','Line 26: care insurance'), q('unemp','Line 27: unemployment insurance')]},
   {title:'Way to work', form:'Anlage N', when: d => d.has_job, qs:[
@@ -74,22 +85,28 @@ const PAGES = [
     q('alimony','Maintenance to a divorced or separated spouse who agreed (Anlage U)','Up to €13,805. They must pay tax on it.'),
     q('support','Support for a relative you are legally bound to support','For example parents. Pay by bank transfer.'),
     q('supportedIncome','That person’s own income in the year','','money', d => +d.support > 0)]},
-  {title:'Capital income', form:'Anlage KAP', when: d => d.has_capital, intro:'From the tax statements (Steuerbescheinigung) of your banks and brokers.', qs:[
-    q('interest','Interest'), q('shares','Dividends and gains from shares'), q('funds','Income from equity funds (before the 30% exemption)'),
+  {title:'Capital income', form:'Anlage KAP', when: d => d.has_capital, intro:'From the tax statements (Steuerbescheinigung) of your banks and brokers. Add all accounts together, for a couple both people. With a foreign broker or trading app no German tax is withheld, so you must declare it.', qs:[
+    q('interest','Interest'), q('dividends','Dividends'), q('shares','Gains from selling shares'), q('funds','Income and gains from equity funds and ETFs (before the 30% exemption)'),
+    q('shareLoss','Losses from selling shares this year','Type as a positive number. Only reduces share gains.'), q('fundLoss','Losses from equity funds this year','Type as a positive number.'), q('otherLoss','Other capital losses this year (bonds, derivatives, CFDs)','Type as a positive number.'),
+    q('shareLossPrev','Share losses carried forward from earlier years','From the tax office’s loss notice (Verlustfeststellung).'), q('capLossPrev','Other capital losses carried forward'),
+    q('foreignTax','Foreign tax you can credit','Only the creditable part, often up to 15% of a dividend under a treaty.'),
     q('capPaid','Tax already withheld: Kapitalertragsteuer, soli, church tax')]},
-  {title:'Private sales', form:'Anlage SO', when: d => d.has_sales, qs:[
-    q('salesGain','Gain on things held one year or less (crypto, gold; property: ten years)','Free only if the total is under €1,000.')]},
+  {title:'Private sales', form:'Anlage SO', when: d => d.has_sales, intro:'Crypto, gold and other things sold within one year (property: ten years). Add up all your apps and exchanges; for a couple, this page treats them as one.', qs:[
+    q('salesGain','Gains','Free only if gains minus losses stay under €1,000.'),
+    q('salesLoss','Losses this year','Type as a positive number. Only reduces gains from private sales.'), q('salesLossPrev','Losses from private sales carried forward')]},
+  {title:'Losses from earlier years', form:'Verlustvortrag, § 10d EStG', when: d => d.has_loss, qs:[
+    q('lossPrev','Loss carried forward from business, rent or employment','From the loss notice (Verlustfeststellungsbescheid). Capital and private-sale losses go on their own pages.')]},
   {title:'Side income', form:'Anlage S, G, SO, EÜR', when: d => d.has_side, qs:[
     q('trainerPay','Pay as trainer, instructor or carer for a club or charity','Tax-free up to the yearly limit.'),
     q('volunteerPay','Other volunteer allowance (Ehrenamtspauschale)'),
-    q('sideProfit','Freelance or business profit (income minus costs)','Trade tax and VAT are not calculated.'),
+    q('sideProfit','Freelance or business profit (income minus costs)','Type a minus for a loss. Trade tax and VAT are not calculated.'),
     q('otherIncome','Occasional income, for example one-off brokerage or renting out your things','Free if under €256.')]},
   {title:'Rented property', form:'Anlage V', when: d => d.has_rent, qs:[
     q('rentIncome','Rent received, with service charges'), q('rentCosts','Costs: interest, repairs, service charges, depreciation (AfA)')]},
   {title:'Your documents', form:'Keep them; the office may ask.', qs: T.DOCS.map(x => q('doc_' + x[0], x[1], '', 'yes'))}
 ];
 /* things this calculator cannot do; they are listed in the result */
-const NOT_COVERED = [['has_pension','Pensions (Anlage R)'],['has_foreign','Foreign income and part-year residence (Anlage AUS, N-AUS)'],['has_energy','Energy renovation, § 35c EStG (Anlage Energetische Maßnahmen)'],['has_loss','Loss carried over from earlier years'],['has_riester','Riester (Anlage AV)']];
+const NOT_COVERED = [['has_pension','Pensions (Anlage R)'],['has_foreign','Foreign income and part-year residence (Anlage AUS, N-AUS)'],['has_energy','Energy renovation, § 35c EStG (Anlage Energetische Maßnahmen)'],['has_riester','Riester (Anlage AV)']];
 
 let state, notes, year, d, at = 0, timer, touched = false;
 const visible = () => PAGES.filter(p => !p.when || p.when(d));
@@ -179,6 +196,7 @@ function result(){
     ${c.favourable ? '<p>Tick <b>Günstigerprüfung</b> on Anlage KAP: your normal rate is lower than the 25% flat tax.</p>' : ''}
     <table><tbody>${[['Income after job costs', c.total], ['Insurance and pension', c.vorsorge], ['Special expenses', c.special + c.moreSpecial], ['Medical, lump sums and support', c.extraordinary + c.lumps],
       ['Taxable income', c.zve], ['Home bonus', c.used35], ['Tax on capital income', c.capDue], ['Tax due', c.due], ['Already paid', c.paid]].map(r => `<tr><td>${r[0]}</td><td class="n">${eur(r[1])}</td></tr>`).join('')}</tbody></table>
+    ${[['Earlier loss used this year', c.lossUsed], ['Loss left to carry forward', c.lossLeft], ['Share losses to carry forward', c.shareLossLeft], ['Other capital losses to carry forward', c.capLossLeft], ['Private-sale losses to carry forward', c.salesLossLeft]].filter(r => r[1] > 0).map((r, i) => `${i ? '' : '<h3>Losses</h3>'}<p>${r[0]}: <b>${eur(r[1])}</b></p>`).join('')}
     <h3>What to enter in ELSTER</h3>${entries().map(e => `<h4>${esc(e.p.form)}</h4><table><tbody>${e.list.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join('')}</tbody></table>`).join('') || '<p>Nothing typed yet.</p>'}
     <p><button id="dl">Download (.md)</button></p>`;
 }
