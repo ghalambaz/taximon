@@ -11,7 +11,7 @@ var related = map[string]bool{}
 
 func init() {
 	for _, s := range strings.Fields(`gg bgb hgb gmbhg aktg geng partgg umwg_1995 inso gewo kagb sgb_3 sgb_4 sgb_5 sgb_6 sgb_11 svev
-		beeg betravg altzertg lpartg brkg_2005 bukg_1990 vwvfg vwzg_2005 baf_g wogg uhvorschg kschg tzbfg entgfg milog pflegezg`) {
+		beeg betravg altzertg lpartg brkg_2005 bukg_1990 vwvfg vwzg_2005 baf_g wogg uhvorschg kschg tzbfg entgfg milog pflegezg astg minstg`) {
 		related[s] = true
 	}
 }
