@@ -168,7 +168,7 @@ Private use of a company car is taxed, for combustion engines usually 1 percent 
 Contributions to certain company pensions are tax-free up to 8 percent of the pension contribution ceiling, which is 8,112 euros in 2026 ([§ 3 no. 63 EStG](/laws.html#estg/3)). Freedom from social insurance is usually only up to 4 percent. The later pension is taxed. Riester and Rürup are private plans with their own rules.
 
 ## Your insurances
-Health and care insurance are deductible. Pension contributions are deductible. Liability, accident, disability and term life insurance can count, but often the limit is already full ([§ 10 EStG](/laws.html#estg/10)). Household contents and car comprehensive insurance do not count.
+Health insurance (Krankenversicherung) and care insurance (Pflegeversicherung) are deductible. Pension contributions (Rentenversicherung) are deductible. Liability (Privathaftpflichtversicherung), accident (Unfallversicherung), disability (Berufsunfähigkeitsversicherung) and term life insurance (Risikolebensversicherung) can count, but often the limit is already full ([§ 10 EStG](/laws.html#estg/10)). Household contents (Hausratversicherung) and car comprehensive insurance (Vollkasko) do not count.
 
 ## Example
 Your employer adds a ticket worth 63 euros a month. You pay no tax on it, but the 756 euros a year come off your commute allowance. A 60 euro voucher each month is above the limit, so all 720 euros a year are taxed.

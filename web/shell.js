@@ -13,7 +13,7 @@ document.documentElement.lang = lang; document.documentElement.dir = lang === 'f
 const FA = {'Overview':'نمای کلی','Dashboard':'داشبورد','Tax interview':'پرسش‌نامه‌ی مالیاتی','Law book':'کتاب قانون','Course book':'کتاب آموزشی','Advisor':'مشاور','Lessons':'درس‌ها',
   'My records':'پرونده‌ی من','Tax years':'سال‌های مالیاتی','Documents':'مدارک','Saved chats':'گفتگوهای ذخیره‌شده','Settings':'تنظیمات','AI services':'سرویس‌های هوش مصنوعی','References':'منابع',
   'Theme':'پوسته','Your progress':'پیشرفت شما','Recent chats':'گفتگوهای اخیر','New':'جدید','Tasks done, last 14 days':'کارهای ۱۴ روز اخیر','No saved chats yet.':'هنوز گفتگویی ذخیره نشده است.',
-  'Wage statement':'گواهی حقوق','Stop Taximon':'خاموش کردن تاکسیمون','Taximon is stopped':'تاکسیمون خاموش شد','Your answers are saved. Start it again with:':'پاسخ‌ها ذخیره شده‌اند. برای شروع دوباره:','Your tax space':'فضای مالیاتی شما','Private by design. Check every answer before filing.':'خصوصی است. پیش از ارسال هر پاسخ را بررسی کنید.',
+  'Wage statement':'گواهی حقوق','German terms':'واژه‌های آلمانی','Stop Taximon':'خاموش کردن تاکسیمون','Taximon is stopped':'تاکسیمون خاموش شد','Your answers are saved. Start it again with:':'پاسخ‌ها ذخیره شده‌اند. برای شروع دوباره:','Your tax space':'فضای مالیاتی شما','Private by design. Check every answer before filing.':'خصوصی است. پیش از ارسال هر پاسخ را بررسی کنید.',
   'Taximon is a learning assistant, not a tax advisor.':'تاکسیمون دستیار آموزشی است، نه مشاور مالیاتی.','Helpful reminder':'یادآوری','Keep your yearly wage statement (Lohnsteuerbescheinigung) nearby. You can stop and return at any time.':'گواهی سالانه‌ی حقوق (Lohnsteuerbescheinigung) را دم دست داشته باشید. هر وقت خواستید می‌توانید ادامه دهید.',
   'Documents to collect':'مدارک لازم','Your return':'اظهارنامه‌ی شما','No numbers yet.':'هنوز عددی وارد نشده است.','Start the interview':'شروع پرسش‌نامه','Return':'اظهارنامه','Complete':'کامل','In progress':'در حال انجام',
   'Tax for the year':'مالیات سال','Estimated refund, not a guarantee':'برآورد استرداد، بدون تضمین','Estimated extra payment':'برآورد پرداخت اضافه','Interview progress':'پیشرفت پرسش‌نامه','Next steps':'گام‌های بعدی',
@@ -21,7 +21,7 @@ const FA = {'Overview':'نمای کلی','Dashboard':'داشبورد','Tax inter
 const t = s => lang === 'fa' && FA[s] || s;
 const icon = n => `<svg><use href="#i-${n}"/></svg>`;
 const MENU = [
-  ['Overview', [['/', 'Dashboard', 'home'], ['/interview.html', 'Tax interview', 'form'], ['/statement.html', 'Wage statement', 'form'], ['/book.html', 'Course book', 'book'], ['/laws.html', 'Law book', 'law'], ['/advisor.html', 'Advisor', 'spark'], ['/#lessons', 'Lessons', 'book']]],
+  ['Overview', [['/', 'Dashboard', 'home'], ['/interview.html', 'Tax interview', 'form'], ['/statement.html', 'Wage statement', 'form'], ['/terms.html', 'German terms', 'check'], ['/book.html', 'Course book', 'book'], ['/laws.html', 'Law book', 'law'], ['/advisor.html', 'Advisor', 'spark'], ['/#lessons', 'Lessons', 'book']]],
   ['My records', [['/#years', 'Tax years', 'years'], ['/#documents', 'Documents', 'check'], ['/advisor.html#chats', 'Saved chats', 'spark']]],
   ['Settings', [['/ai.html', 'AI services', 'gear'], ['/sources.html', 'References', 'link']]]];
 const ring = (p, face) => { const r = 52, c = 2 * Math.PI * r; return `<div class="ring"><svg viewBox="0 0 118 118"><circle class="bg" cx="59" cy="59" r="${r}"/><circle class="fg" cx="59" cy="59" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p / 100)}"/></svg><div class="face">${face}</div><span class="pct">${p}%</span></div>`; };
@@ -39,6 +39,7 @@ app.innerHTML = `<aside class="side"><a class="logo" href="/"><b>T</b><span>taxi
 document.body.prepend(app);
 document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(ICONS).map(([n, d]) => `<symbol id="i-${n}" viewBox="0 0 24 24">${d}</symbol>`).join('')}</defs></svg>`);
 $('main.main', app).append(page);
+document.head.append(Object.assign(document.createElement('script'), {src:'/terms.js'}));
 
 $('#stop').onclick = async () => {
   const r = await fetch('/api/quit', {method:'POST', headers:{'X-Course':'1'}}).catch(() => null);

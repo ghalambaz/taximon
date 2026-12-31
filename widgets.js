@@ -248,6 +248,7 @@ if(typeof document !== 'undefined'){
   .content main table{margin:22px 0}.content main td,.content main th{padding:13px 12px}
   @media(max-width:700px){.content main{margin:12px 8px 60px;padding:20px 16px;border-radius:16px}}`;
   document.head.append(css);
+  if(location.pathname.startsWith('/t/taximon')) document.head.append(Object.assign(document.createElement('script'), {src:'/terms.js'}));
 }
 
 /* ---------- hero: your level ---------- */

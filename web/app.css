@@ -229,10 +229,6 @@ form label{display:block;margin:8px 0}
 
 /* course book and definition cards */
 .book{font:17px/1.8 Georgia,"Times New Roman",serif}.book h1{font-size:28px;margin:8px 0 14px}.book h2{font-size:19px}.book table{font:14px/1.5 Inter,system-ui,sans-serif}
-.term{position:relative;border-bottom:1px dotted var(--g);cursor:help}
-.term .tip{display:none;position:absolute;left:0;top:100%;z-index:25;width:min(320px,80vw);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);box-shadow:0 14px 40px -12px #0005;font:13.5px/1.55 Inter,system-ui,sans-serif;text-align:start}
-.term .tip span{display:block;margin:3px 0}.term .tip b{color:var(--gink);font-size:11px;margin-right:4px}
-.term:hover .tip,.term:focus .tip{display:block}
 .book-nav{margin-top:20px;justify-content:space-between}
 
 /* right to left */
@@ -366,3 +362,4 @@ main.main{max-width:1080px;padding:24px clamp(20px,3.5vw,56px) 80px}
 #page .q{margin-top:32px}
 @media(max-width:860px){main.main{padding:16px 12px 60px}#page.doc:not(.home):not(:has(.iv-grid)){padding:20px 16px;border-radius:16px}#page.doc .table td{padding:10px}}
 [dir=rtl] #page .book{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,serif;line-height:2.2}
+#page dl{margin:0}#page dt{font-weight:700;color:var(--gink);margin-top:18px}#page dd{margin:4px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}#page dd span{display:block}
