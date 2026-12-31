@@ -70,7 +70,7 @@ function jobCosts(d, year){
 
 /* answers of a topic that was unticked in the interview do not count */
 const TOPICS = {has_home:['homeDays'], has_trips:['days24','daysPart','bizKm','tripPaid'], has_second:['dhRent','dhMonths','dhKm','dhTrips'], has_replace:['replacement'],
-  has_capital:['interest','dividends','shares','funds','shareLoss','fundLoss','otherLoss','shareLossPrev','capLossPrev','foreignTax','capPaid'], has_sales:['salesGain','salesLoss','salesLossPrev'], has_loss:['lossPrev'], has_side:['trainerPay','volunteerPay','sideProfit','otherIncome'], has_rent:['rentIncome','rentCosts'],
+  has_capital:['interest','dividends','shares','funds','shareLoss','fundLoss','otherLoss','shareLossPrev','capLossPrev','foreignTax','capPaid'], has_sales:['salesGain','salesLoss','salesLossPrev','pSalesGain','pSalesLoss','pSalesLossPrev'], has_loss:['lossPrev'], has_side:['trainerPay','volunteerPay','sideProfit','otherIncome'], has_rent:['rentIncome','rentCosts'],
   has_health:['medical','gdb','pGdb','careLevel','survivor'], has_support:['alimony','support','supportedIncome']};
 function counted(d){
   const x = {...d};
@@ -92,10 +92,13 @@ function compute(d, year){
   const relief = d.status === 'single' && d.alone && kids ? 4260 + 240 * (kids - 1) : 0;
   /* income without wage tax */
   const trainer = Math.max(0, n(d.trainerPay) - r.uebung) + Math.max(0, n(s.pTrainerPay) - r.uebung), volunteer = Math.max(0, n(d.volunteerPay) - r.ehrenamt) + Math.max(0, n(s.pVolunteerPay) - r.ehrenamt);
-  /* § 23 (3) EStG: losses only against private sales; the €1,000 limit is tested on this year's total */
-  const yearSales = n(d.salesGain) - n(d.salesLoss), taxedSales = yearSales >= 1000 ? yearSales : 0;
-  const sales = Math.max(0, taxedSales - n(d.salesLossPrev));
-  const salesLossLeft = Math.max(0, -yearSales) + Math.max(0, n(d.salesLossPrev) - taxedSales);
+  /* § 23 (3) EStG: losses only against private sales. Each spouse has an own limit: a year's gain under €1,000
+     is free for that person. One spouse's loss reduces the other's taxed gain (tax office practice). */
+  const years = [n(d.salesGain) - n(d.salesLoss), n(s.pSalesGain) - n(s.pSalesLoss)];
+  const gains = years.reduce((a, v) => a + (v >= 1000 ? v : 0), 0), losses = years.reduce((a, v) => a + Math.max(0, -v), 0);
+  const carried = n(d.salesLossPrev) + n(s.pSalesLossPrev), taxedSales = Math.max(0, gains - losses);
+  const sales = Math.max(0, taxedSales - carried);
+  const salesLossLeft = Math.max(0, losses - gains) + Math.max(0, carried - taxedSales);
   const small = n(d.otherIncome) >= 256 ? n(d.otherIncome) : 0;
   const rent = signed(d.rentIncome) - n(d.rentCosts);
   let side = trainer + volunteer + signed(d.sideProfit) + rent + sales + small;

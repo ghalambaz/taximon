@@ -20,4 +20,11 @@ assert.ok(run({...wed, pKm:'30', pOfficeDays:'200'}).due < run(wed).due);
 assert.strictEqual(run({pKm:'30', pOfficeDays:'200', pLst:'5000'}).due, run({}).due);
 assert.ok(run({...wed, pPension:'3720', pHealth:'3500'}).vorsorge > 0);
 assert.strictEqual(run({...wed, salesGain:'0', pReplacement:'5000'}).due > run(wed).due, true);
+// each spouse has an own €1,000 limit
+const two = x => run({status:'married', ...x}).due, none = two({});
+assert.strictEqual(two({salesGain:'900', pSalesGain:'900'}), none);
+assert.ok(two({salesGain:'1800'}) > none);
+assert.strictEqual(two({salesGain:'1500', pSalesLoss:'1500'}), none);
+assert.strictEqual(run({status:'married', pSalesLoss:'600'}).salesLossLeft, 600);
+assert.strictEqual(run({pSalesGain:'5000'}).due, run({}).due);
 console.log('loss and couple rules OK');

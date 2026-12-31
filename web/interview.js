@@ -91,9 +91,10 @@ const PAGES = [
     q('shareLossPrev','Share losses carried forward from earlier years','From the tax office’s loss notice (Verlustfeststellung).'), q('capLossPrev','Other capital losses carried forward'),
     q('foreignTax','Foreign tax you can credit','Only the creditable part, often up to 15% of a dividend under a treaty.'),
     q('capPaid','Tax already withheld: Kapitalertragsteuer, soli, church tax')]},
-  {title:'Private sales', form:'Anlage SO', when: d => d.has_sales, intro:'Crypto, gold and other things sold within one year (property: ten years). Add up all your apps and exchanges; for a couple, this page treats them as one.', qs:[
+  {title:'Private sales', form:'Anlage SO', when: d => d.has_sales, intro:'Crypto, gold and other things sold within one year (property: ten years). Add up all your apps and exchanges. Each partner enters only what was sold in their own name, because each has an own €1,000 limit.', qs:[
     q('salesGain','Gains','Free only if gains minus losses stay under €1,000.'),
-    q('salesLoss','Losses this year','Type as a positive number. Only reduces gains from private sales.'), q('salesLossPrev','Losses from private sales carried forward')]},
+    q('salesLoss','Losses this year','Type as a positive number. Only reduces gains from private sales.'), q('salesLossPrev','Losses from private sales carried forward'),
+    q('pSalesGain','Partner: gains','Your partner’s own €1,000 limit applies.','money', married), q('pSalesLoss','Partner: losses this year','','money', married), q('pSalesLossPrev','Partner: losses carried forward','','money', married)]},
   {title:'Losses from earlier years', form:'Verlustvortrag, § 10d EStG', when: d => d.has_loss, qs:[
     q('lossPrev','Loss carried forward from business, rent or employment','From the loss notice (Verlustfeststellungsbescheid). Capital and private-sale losses go on their own pages.')]},
   {title:'Side income', form:'Anlage S, G, SO, EÜR', when: d => d.has_side, qs:[
