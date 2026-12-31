@@ -1,0 +1,234 @@
+{
+  "id": "taximon",
+  "title": "Taximon",
+  "version": "0.2.0",
+  "description": "Your money and tax game: German tax as an employee, legal ways to keep more, investment taxes and a yearly report.",
+  "color": "#16a374",
+  "icon": "book",
+  "intro": "Keep more of what you earn, legally, and put it to work. Learn the rules, collect XP and see your money machine grow. For learning, not tax or investment advice. Rules as of 31 December 2026.",
+  "heroWidget": "tax-map",
+  "network": false,
+  "simply": {
+    "tag": "German, simply",
+    "cols": [
+      "German",
+      "In English",
+      "Where / note"
+    ]
+  },
+  "legend": [
+    [
+      "Tasks",
+      "Each one is 100 XP."
+    ],
+    [
+      "Your data",
+      "Numbers you type are saved on your computer with your progress. Do not paste them into Ask AI if you want them to stay there."
+    ]
+  ],
+  "ai": {
+    "system": "You are a patient money and German tax coach for an employee who wants to keep more legally and invest. Answer briefly in simple English, give the German term and tax year, ask what you need to know, explain options with their risks and costs. Do not recommend specific products or securities, and say when a Steuerberater or a licensed advisor is needed.",
+    "suggestions": [
+      "Which levers could apply to me? Ask me questions",
+      "Explain this simply",
+      "What are the risks and costs here?"
+    ]
+  },
+  "parts": [
+    {
+      "id": "A",
+      "letter": "A",
+      "title": "Employee",
+      "blurb": "Wage tax, deductions and your yearly report.",
+      "lessons": [
+        {
+          "id": "s01",
+          "file": "s01-game-map.md",
+          "title": "1 · The game map",
+          "ready": true
+        },
+        {
+          "id": "s02",
+          "file": "s02-tax-curve.md",
+          "title": "2 · Marginal rate",
+          "ready": true
+        },
+        {
+          "id": "s03",
+          "file": "s03-payslip.md",
+          "title": "3 · Your yearly statement",
+          "ready": true
+        },
+        {
+          "id": "s04",
+          "file": "s04-job-costs.md",
+          "title": "4 · Job costs",
+          "ready": true
+        },
+        {
+          "id": "s05",
+          "file": "s05-insurance.md",
+          "title": "5 · Special expenses",
+          "ready": true
+        },
+        {
+          "id": "s06",
+          "file": "s06-family-home.md",
+          "title": "6 · Family, health, home",
+          "ready": true
+        },
+        {
+          "id": "s07",
+          "file": "s07-boss.md",
+          "title": "7 · Boss fight",
+          "ready": true
+        },
+        {
+          "id": "s08",
+          "file": "s08-elster.md",
+          "title": "8 · File with ELSTER",
+          "ready": true
+        },
+        {
+          "id": "s09",
+          "file": "s09-report.md",
+          "title": "9 · Your tax report",
+          "ready": true
+        },
+        {
+          "id": "s10",
+          "file": "s10-next-year.md",
+          "title": "10 · Next year",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "letter": "B",
+      "title": "Money moves",
+      "blurb": "Keep more, legally, and put it to work.",
+      "lessons": [
+        {
+          "id": "m01",
+          "file": "m01-keep-more.md",
+          "title": "1 · How people keep more",
+          "ready": true
+        },
+        {
+          "id": "m02",
+          "file": "m02-employer-money.md",
+          "title": "2 · Employer money",
+          "ready": true
+        },
+        {
+          "id": "m03",
+          "file": "m03-investment-tax.md",
+          "title": "3 · Investment taxes",
+          "ready": true
+        },
+        {
+          "id": "m04",
+          "file": "m04-long-game.md",
+          "title": "4 · The long game",
+          "ready": true
+        },
+        {
+          "id": "m05",
+          "file": "m05-all-levers.md",
+          "title": "5 · Every legal lever",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "letter": "C",
+      "title": "One-person company",
+      "blurb": "Coming later: freelancer and sole trader, EÜR, VAT.",
+      "lessons": [
+        {
+          "id": "b01",
+          "title": "1 · Coming later"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "letter": "D",
+      "title": "Running a GmbH",
+      "blurb": "Coming later: what a managing director must know.",
+      "lessons": [
+        {
+          "id": "c01",
+          "title": "1 · Coming later"
+        }
+      ]
+    }
+  ],
+  "mindmap": {
+    "t": "Your tax year",
+    "c": [
+      {
+        "t": "Income",
+        "s": "salary",
+        "c": [
+          {
+            "t": "Lohnsteuerbescheinigung"
+          }
+        ]
+      },
+      {
+        "t": "Deductions",
+        "s": "lower your taxable income",
+        "c": [
+          {
+            "t": "Job costs"
+          },
+          {
+            "t": "Special expenses"
+          },
+          {
+            "t": "Extraordinary burdens"
+          }
+        ]
+      },
+      {
+        "t": "Tax bonus",
+        "s": "comes straight off the tax",
+        "c": [
+          {
+            "t": "Home 20%"
+          }
+        ]
+      },
+      {
+        "t": "Result",
+        "s": "refund or payment",
+        "c": [
+          {
+            "t": "Bescheid"
+          },
+          {
+            "t": "Einspruch"
+          }
+        ]
+      },
+      {
+        "t": "Money moves",
+        "s": "keep and grow",
+        "c": [
+          {
+            "t": "Employer money"
+          },
+          {
+            "t": "Saver's allowance"
+          },
+          {
+            "t": "Long game"
+          }
+        ]
+      }
+    ]
+  }
+}

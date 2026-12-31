@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI services · Taximon</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="page" class="doc">
+<h1>AI services</h1>
+<p>Choose who answers in the Advisor and in the lessons.</p>
+  <form class="iv">
+    <div class="iv-q"><label for="service">Service</label><small id="note"></small><select id="service"></select></div>
+    <div class="iv-q" id="baserow"><label for="base">Address</label><input type="text" id="base" placeholder="https://…/v1"></div>
+    <div class="iv-q" id="keyrow"><label for="key">API key</label><small id="keyinfo"></small><input type="password" id="key" autocomplete="off">
+      <label class="yn"><input type="checkbox" id="removekey"> Remove the saved key</label></div>
+    <div class="iv-q"><label for="model">Model</label><small id="modelinfo"></small><input type="text" id="model" list="models" autocomplete="off"><datalist id="models"></datalist></div>
+    <div class="iv-nav"><button type="submit" class="ask">Save and use</button><span class="mute" id="state" aria-live="polite"></span></div>
+  </form>
+  <p class="mute">Keys are kept in a file on this computer that only your user account can read. They are not shown again.</p>
+</div>
+<script src="shell.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>

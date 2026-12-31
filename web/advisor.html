@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advisor · Taximon</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="page" class="doc">
+<h1>Advisor</h1>
+<p class="mute" id="status">Loading…</p><button id="update">Update laws</button> <a class="btn" href="/ai.html">AI settings</a>
+  <div class="row"><button id="new" type="button">New chat</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form>
+    <textarea rows="3" placeholder="Ask a tax question, for example: Can I deduct a laptop I also use privately?" aria-label="Your question" required></textarea>
+    <label><input type="checkbox" id="mine"> Send my latest report numbers with the question</label>
+    <button type="submit" class="ask">Ask</button>
+  </form>
+  <section id="node" hidden></section>
+  <p class="mute">The AI can be wrong. Open the paragraphs and check before you act. <span id="where"></span></p>
+  <section id="chats"><h2>Saved chats</h2><div class="clist" id="chatlist"></div></section>
+</div>
+<script src="shell.js"></script>
+<script src="/lib/marked.min.js"></script>
+<script src="/lib/purify.min.js"></script>
+<script src="/t/taximon/widgets.js"></script>
+<script src="advisor.js"></script>
+</body>
+</html>
