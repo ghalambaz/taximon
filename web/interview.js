@@ -140,7 +140,7 @@ function load(y){
   const from = {has_job:['gross'], has_home:['homeDays'], has_health:['medical'], has_replace:['replacement']};
   for(const [k, keys] of Object.entries(from)) if(d[k] === undefined && keys.some(x => d[x])) d[k] = true;
   if(d.has_job === undefined) d.has_job = true;
-  at = 0; touched = false; render();
+  at = +localStorage.getItem('taximon:page:' + y) || 0; touched = false; render();
 }
 
 const input = x => {
@@ -210,6 +210,7 @@ function download(){
 function render(){
   const pages = visible(); at = Math.min(at, pages.length);
   const p = pages[at];
+  localStorage.setItem('taximon:page:' + year, at);
   d.pagesTotal = pages.length; d.pagesSeen = d.pagesSeen || [];
   if(touched && p && !d.pagesSeen.includes(p.title)){ d.pagesSeen.push(p.title); save(); }
   main.innerHTML = `<div class="iv-top"><label>Tax year <select id="year">${Object.keys(T.RULES).reverse().map(y => `<option ${+y === +year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>

@@ -46,3 +46,7 @@ Rules as of 31 December 2026. The 2027 reform was not law then. Estimates for le
 ## Start and stop
 
 `make run` starts the app and replaces a copy that is already running. `make stop` stops it, as does **Stop Taximon** in the menu.
+
+## Wage statement
+
+`/statement.html` explains every row. A text PDF can fill the rows (needs `pdftotext` from poppler-utils); it is read on this computer and not stored.

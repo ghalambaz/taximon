@@ -88,6 +88,7 @@ func main() {
 	app.AskContext(adv.lessonContext)
 	app.AI(ai)
 	app.Routes(adv.routes)
+	app.Routes(statementRoutes)
 	app.Routes(ai.routes)
 	app.Routes((&chats{path: filepath.Join(home, "chats.json")}).routes)
 	server := &http.Server{}

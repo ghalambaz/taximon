@@ -1,5 +1,6 @@
 /* The yearly wage statement (Lohnsteuerbescheinigung) line by line, with an example, a calculator and a
-   small "what does this benefit cost me" calculator. Numbers typed here stay on this page until you copy them. */
+   small "what does this benefit cost me" calculator. Numbers are saved per year as you type; a PDF can fill them in.
+   The interview only gets them when you copy them over. */
 {
 const T = window.Taximon, {esc, lang} = Shell, fa = lang === 'fa', main = document.querySelector('#page');
 const L = (en, f) => fa ? f : en;
@@ -32,7 +33,37 @@ const LINES = [
   ['28 …', 'Private Versicherung, weitere Angaben', 'Private health insurance figures, pension-type pay, foreign items and notes. The last lines differ between years, so compare the printed words.', 'بیمه‌ی خصوصی و اطلاعات دیگر. سطرهای پایانی بین سال‌ها فرق می‌کنند؛ عنوان چاپی را مقایسه کنید.']
 ];
 
-let v = {}, year = 2026;
+let v = {}, year = 2026, all = {}, timer, message = '';
+async function state(){
+  const r = await fetch('/t/taximon/api/state'); if(!r.ok) throw new Error('status ' + r.status);
+  const s = await r.json() || {}; s.done = s.done || {}; s.notes = s.notes || {}; s.notes.years = s.notes.years || {}; return s;
+}
+async function put(s){
+  const r = await fetch('/t/taximon/api/state', {method:'PUT', headers:{'X-Course':'1'}, body: JSON.stringify(s)});
+  if(!r.ok) throw new Error('status ' + r.status);
+}
+/* keep the typed rows for next time */
+function save(){
+  all[year] = v;
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try{ const s = await state(); s.notes.statement = all; s.notes.statementYear = year; await put(s); }
+    catch(e){ note('Not saved: ' + e.message); }
+  }, 300);
+}
+const note = t => { message = t; const e = main.querySelector('#copied'), u = main.querySelector('#read'); if(e) e.textContent = ''; if(u) u.textContent = t; };
+async function upload(file){
+  note(L('Reading…', 'در حال خواندن…'));
+  try{
+    const r = await fetch('/api/statement/pdf', {method:'POST', headers:{'X-Course':'1', 'Content-Type':'application/pdf'}, body: file});
+    if(!r.ok) return note((await r.text()).trim());
+    const found = await r.json(), n = Object.keys(found).length;
+    if(!n) return note(L('No rows were recognised in this PDF. Type the numbers instead.', 'هیچ سطری شناخته نشد؛ عددها را دستی وارد کنید.'));
+    v = found; save();
+    message = L(`${n} rows filled from the file. Check every number against your paper before using them.`, `${n} سطر از فایل پر شد. پیش از استفاده همه را با برگه مقایسه کنید.`);
+    render();
+  }catch(e){ note(e.message); }
+}
 /* what the statement numbers mean to the tax rules */
 const answers = () => { const a = {status:'single', church:'0'};
   for(const [k, x] of Object.entries(v)) if(num(x)) a[k] = String(num(x));
@@ -70,7 +101,9 @@ function render(){
     <p><span dir="ltr">Lohnsteuerbescheinigung</span> — ${L('the page with numbered rows your employer gives you after the year ends. Line numbers are those of the official printout; compare the German words, because forms can change.', 'برگه‌ی سطرهای شماره‌دار که کارفرما پس از پایان سال می‌دهد. شماره‌ها مطابق فرم رسمی‌اند؛ عنوان آلمانی را مقایسه کنید.')}</p>
     <p><a class="btn" href="/book.html#statement">${L('Read the chapter', 'خواندن فصل')}</a></p>
     <div class="row"><label>${L('Tax year', 'سال مالیاتی')} <select id="year">${Object.keys(T.RULES).reverse().map(y => `<option ${+y === year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
-      <button id="example">${L('Fill the example', 'پر کردن مثال')}</button><button id="clear">${L('Clear', 'پاک کردن')}</button></div>
+      <button id="example" ${Object.values(v).some(Boolean) ? 'disabled' : ''}>${L('Fill the example', 'پر کردن مثال')}</button><button id="clear">${L('Clear', 'پاک کردن')}</button></div>
+    <div class="box"><label>${L('Upload your statement (PDF)', 'بارگذاری گواهی (PDF)')} <input type="file" id="pdf" accept="application/pdf"></label>
+      <p class="mute small">${L('Read on this computer only and not stored. Scans and photos cannot be read yet.', 'فقط روی همین رایانه خوانده و ذخیره نمی‌شود. عکس و اسکن هنوز خوانده نمی‌شود.')}</p><p id="read" role="status">${esc(message)}</p></div>
     <div class="table"><table><thead><tr><th>${L('Line', 'سطر')}</th><th>${L('What it means', 'معنی')}</th><th>${L('Your amount', 'مبلغ شما')}</th></tr></thead><tbody>${LINES.map(([no, de, en, f, key]) =>
       `<tr><td dir="ltr">${no}</td><td><b dir="ltr" lang="de">${de}</b><br>${esc(L(en, f))}</td><td>${key ? `<input class="amount" type="text" inputmode="decimal" data-line="${key}" value="${esc(v[key] ?? '')}" aria-label="${no}">` : ''}</td></tr>`).join('')}</tbody></table></div>
     <section class="box"><h3>${L('Calculator', 'ماشین حساب')}</h3><div id="out">${result()}</div>
@@ -80,10 +113,11 @@ function render(){
       <label><span id="blabel"></span><input id="bvalue" type="text" inputmode="decimal"></label>
       <label>${L('Your yearly gross salary (€)', 'حقوق ناخالص سالانه')}<input id="bgross" type="text" inputmode="decimal" value="${esc(v.gross ?? '')}"></label></div><div id="bout" aria-live="polite"></div>
       <p><a href="/book.html#benefits">${L('All benefits explained', 'توضیح همه‌ی مزایا')}</a></p></section>`;
-  main.querySelector('#year').onchange = e => { year = +e.target.value; render(); };
-  main.querySelector('#example').onclick = () => { v = Object.fromEntries(LINES.filter(l => l[5]).map(l => [l[4], l[5]])); render(); };
-  main.querySelector('#clear').onclick = () => { v = {}; render(); };
-  main.querySelectorAll('[data-line]').forEach(i => i.oninput = () => { v[i.dataset.line] = i.value.trim(); main.querySelector('#out').innerHTML = result(); });
+  main.querySelector('#year').onchange = e => { all[year] = v; year = +e.target.value; v = all[year] || {}; message = ''; save(); render(); };
+  main.querySelector('#pdf').onchange = e => e.target.files[0] && upload(e.target.files[0]);
+  main.querySelector('#example').onclick = () => { v = Object.fromEntries(LINES.filter(l => l[5]).map(l => [l[4], l[5]])); message = L('Example numbers, not yours.', 'اعداد نمونه، نه اعداد شما.'); save(); render(); };
+  main.querySelector('#clear').onclick = () => { v = {}; message = ''; save(); render(); };
+  main.querySelectorAll('[data-line]').forEach(i => i.oninput = () => { v[i.dataset.line] = i.value.trim(); save(); main.querySelector('#out').innerHTML = result(); });
   main.querySelectorAll('#btype, #bvalue, #bgross').forEach(i => i.oninput = i.onchange = benefit);
   main.querySelector('#copy').onclick = copy;
   benefit();
@@ -94,15 +128,14 @@ async function copy(){
   delete a.status; delete a.church;
   if(!a.gross) return say(L('Type line 3 first.', 'اول سطر ۳ را وارد کنید.'));
   try{
-    const r = await fetch('/t/taximon/api/state'); if(!r.ok) throw new Error('status ' + r.status);
-    const s = await r.json() || {}; s.done = s.done || {}; s.notes = s.notes || {}; s.notes.years = s.notes.years || {};
+    const s = await state();
     s.notes.years[year] = {status:'single', church:'0', ...s.notes.years[year], ...a, has_job:true, built:true, ...(a.replacement ? {has_replace:true} : {})};
     s.notes.reportYear = year;
-    const w = await fetch('/t/taximon/api/state', {method:'PUT', headers:{'X-Course':'1'}, body: JSON.stringify(s)});
-    if(!w.ok) throw new Error('status ' + w.status);
+    await put(s);
     Shell.showReturn(s.notes.years);
     say(L(`Copied into ${year}. `, `به سال ${year} منتقل شد.`));
   }catch(e){ say('Not saved: ' + e.message); }
 }
-render();
+state().then(s => { all = s.notes.statement || {}; year = T.RULES[s.notes.statementYear] ? s.notes.statementYear : 2026; v = all[year] || {}; render(); })
+  .catch(e => { main.textContent = 'Could not load your data: ' + e.message; });
 }
