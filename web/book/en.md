@@ -130,6 +130,56 @@ Whether an item is mainly for work depends on your facts. Guidance and court rul
 - Note office and home days once a week.
 - Bring costs into one year when that lifts you above 1,230 euros.
 
+=== statement
+# Your yearly wage statement
+
+After each year your employer gives you the Lohnsteuerbescheinigung, one page with numbered rows. The same data goes to the tax office. This chapter needs the chapter on working as an employee.
+
+The [wage statement page](/statement.html) explains each row, has an example and calculates from your numbers.
+
+## The rows that matter most
+Row 3 is your taxable gross pay. Row 4 is the wage tax already paid, and rows 5 and 6 are the solidarity surcharge and church tax. Rows 23 and 25 to 27 are your own social insurance shares. Rows 17 and 18 are travel money that reduces your commute allowance. Row 15 is tax-free pay replacement that raises your tax rate.
+
+## Rows you must not deduct
+Rows 22 and 24 show what your employer paid. It was never your money.
+
+## Example
+Row 3 shows 55,000 euros, row 4 shows 9,500 euros and row 17 shows 756 euros. You travel 20 km on 180 days, so the commute allowance is 20 × 180 × 0.38 = 1,368 euros. After the 756 euros only 612 euros remain.
+
+## Tips
+- Compare row 3 with your December payslip.
+- If a row is wrong, ask payroll for a corrected statement.
+
+=== benefits
+# Benefits, pension and insurance
+
+Many things on a payslip are not money in your account. Each has its own rule.
+
+## Tickets and vouchers
+A public transport ticket, such as the Deutschlandticket, that your employer pays on top of your salary is tax-free ([§ 3 no. 15 EStG](/laws.html#estg/3)). It reduces your commute allowance. A ticket paid by converting salary is treated differently. Goods and vouchers up to 50 euros a month can be free ([§ 8 EStG](/laws.html#estg/8)). This is a limit: one euro more and the whole amount is taxed.
+
+## Training and equipment
+Training your employer provides to improve your employability is normally tax-free ([§ 3 no. 19 EStG](/laws.html#estg/3)). You cannot deduct what the employer paid, only your own share. Private use of the company laptop and phone is free (§ 3 no. 45). A company bicycle given on top of salary is free (§ 3 no. 37), and childcare for children below school age paid on top of salary is free (§ 3 no. 33).
+
+## Company car, events and discounts
+Private use of a company car is taxed, for combustion engines usually 1 percent of the list price each month ([§ 6 EStG](/laws.html#estg/6)). Electric cars get a lower share. A company event is free up to 110 euros per person, for up to two events a year ([§ 19 EStG](/laws.html#estg/19)). Discounts on your employer's own products are free up to 1,080 euros a year.
+
+## Company pension (Altersversorgung)
+Contributions to certain company pensions are tax-free up to 8 percent of the pension contribution ceiling, which is 8,112 euros in 2026 ([§ 3 no. 63 EStG](/laws.html#estg/3)). Freedom from social insurance is usually only up to 4 percent. The later pension is taxed. Riester and Rürup are private plans with their own rules.
+
+## Your insurances
+Health and care insurance are deductible. Pension contributions are deductible. Liability, accident, disability and term life insurance can count, but often the limit is already full ([§ 10 EStG](/laws.html#estg/10)). Household contents and car comprehensive insurance do not count.
+
+## Example
+Your employer adds a ticket worth 63 euros a month. You pay no tax on it, but the 756 euros a year come off your commute allowance. A 60 euro voucher each month is above the limit, so all 720 euros a year are taxed.
+
+## Tips
+- Ask payroll how each benefit is taxed: free, flat rate or with your salary.
+- Do not deduct a cost that was repaid to you.
+
+## What is missing
+Social insurance treatment of each benefit, and electric car price limits, are not covered in detail.
+
 === personal
 # Personal deductions
 
@@ -153,6 +203,30 @@ The law does not list every medical cost that counts. A prescription or a medica
 ## Tips
 - Pay craftsmen and childcare by bank transfer.
 - Collect medical receipts all year, then decide whether they are worth claiming.
+
+=== letters
+# Bills and letters in your post
+
+Sort your post into four groups: proof for deductions, statements of income, notices from authorities, and ordinary bills.
+
+## The landlord's service charge statement
+The Nebenkostenabrechnung can contain household services and craftsmen, such as a caretaker, stair cleaning, gardening, winter service or a chimney sweep. 20 percent of the labour part comes off your tax ([§ 35a EStG](/laws.html#estg/35a)). Water, heating fuel, waste fees and property tax do not count. If the labour part is not shown, ask the landlord for a certificate under § 35a.
+
+## Phone, internet, electricity
+Part of phone and internet costs can be job costs. Electricity at home is normally not claimed separately; the home office day amount covers it. The broadcasting fee is normally private.
+
+## Insurance and bank letters
+Keep yearly contribution statements from insurers. From banks you need the Steuerbescheinigung. A loss certificate must be requested by 15 December.
+
+## Authorities
+Keep the Steuerbescheid and check the objection deadline. Keep statements about Elterngeld, sick pay and unemployment money, because they affect your rate. The yearly pension information letter is for your planning, not a deduction.
+
+## Example
+The statement shows 180 euros for the caretaker and 60 euros for gardening, both labour. 20 percent of 240 euros is 48 euros off your tax.
+
+## Tips
+- Scan each letter the day it arrives, into one folder per year.
+- A statement that arrives late can be claimed in the year you paid it.
 
 === family
 # Family
@@ -388,3 +462,4 @@ This book is a learning aid written with AI help. No tax advisor or lawyer has r
 # Appendix: every law in the library
 
 Each law is marked with the chapter that teaches it. "Listed only" means this book does not explain it.
+
