@@ -6,6 +6,8 @@ const get = async u => { const r = await fetch(u); if(!r.ok) throw new Error((aw
 const href = (slug, ref) => `#${slug}${ref ? '/' + encodeURIComponent(ref.replace(/^§ /, '')) : ''}`;
 /* the official text marks sentences with small numbers: "1Werbungskosten …" */
 const pretty = t => esc(t).replace(/(^|\n|\) |[.;:] ?)(\d{1,2})(?=[A-ZÄÖÜ])/g, '$1<sup>$2</sup>');
+/* one paragraph element per line of the law; numbered and lettered items are indented */
+const parts = t => pretty(t).split('\n').filter(x => x.trim()).map(x => `<p${/^\s*\d+[a-z]?\.\s/.test(x) ? ' class="n1"' : /^\s*[a-z]{1,2}\)\s/.test(x) ? ' class="n2"' : ''}>${x.trim()}</p>`).join('');
 let book, lessons, names, shown = 0;
 
 async function base(){
@@ -44,7 +46,7 @@ async function law(slug, full){
     <div class="row"><a class="btn" href="${href(slug)}${full ? '' : '?full'}">${full ? 'Table of contents' : 'Read the whole law'}</a>${full ? '<button id="print">Print / PDF</button>' : ''}
     <a class="btn" href="https://www.gesetze-im-internet.de/${slug}/" target="_blank" rel="noopener">Official page</a></div>
     ${lessonLinks(explained(slug))}<div class="lawlist">${list.map(s => { const head = s.chapter !== chapter ? `<h3>${esc(chapter = s.chapter)}</h3>` : '';
-      return head + (full ? `<h4><a href="${href(slug, s.ref)}">${esc(s.ref)} ${esc(s.title)}</a></h4><div class="lawtext">${pretty(s.text || '')}</div>` : `<a href="${href(slug, s.ref)}"><b>${esc(s.ref)}</b><span>${esc(s.title)}</span></a>`); }).join('')}</div>`;
+      return head + (full ? `<h4><a href="${href(slug, s.ref)}">${esc(s.ref)} ${esc(s.title)}</a></h4><div class="lawtext">${parts(s.text || '')}</div>` : `<a href="${href(slug, s.ref)}"><b>${esc(s.ref)}</b><span>${esc(s.title)}</span></a>`); }).join('')}</div>`;
   const p = main.querySelector('#print'); if(p) p.onclick = () => print();
 }
 
@@ -53,7 +55,7 @@ async function paragraph(slug, ref){
   const i = list.findIndex(x => x.id === s.id), l = lawName(slug), name = `${s.ref} ${s.law}`;
   const links = (title, to) => to && to.length ? `<h3>${title} (${to.length})</h3><div class="links">${to.map(x => `<a class="btn" href="${href(x.slug, x.ref)}">${esc(x.label)}</a>`).join('')}</div>` : '';
   main.innerHTML = `<p class="crumbs"><a href="#">Law book</a> › <a href="${href(slug)}">${esc(l.abbr)}</a></p><h1>${esc(name)}</h1><h2>${esc(s.title)}</h2>
-    ${lessonLinks(explained(slug, s.ref))}<div class="lawtext">${pretty(s.text)}</div>
+    ${lessonLinks(explained(slug, s.ref))}<div class="lawtext">${parts(s.text)}</div>
     <div class="row">${i > 0 ? `<a class="btn" href="${href(slug, list[i - 1].ref)}">‹ ${esc(list[i - 1].ref)}</a>` : ''}${i >= 0 && i < list.length - 1 ? `<a class="btn" href="${href(slug, list[i + 1].ref)}">${esc(list[i + 1].ref)} ›</a>` : ''}</div>
     <section class="box"><h3>Ask the assistant about ${esc(name)}</h3><div class="row">${['Explain this in plain English', 'When does this apply to an employee?', 'How can I use this to pay less tax legally?'].map(t => `<button data-q>${t}</button>`).join('')}</div>
       <form><textarea rows="2" required placeholder="Your question, in any language" aria-label="Your question"></textarea><button class="ask" type="submit">Ask</button></form><div id="log" aria-live="polite"></div></section>

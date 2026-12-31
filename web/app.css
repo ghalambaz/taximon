@@ -323,3 +323,46 @@ article.book{background:var(--panel);border:1px solid var(--line);border-radius:
 .calc{margin-top:22px;padding:16px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}#page .calc h3{margin:0 0 12px}.metrics.three{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.calc details{border:0}.calc summary{cursor:pointer;color:var(--gink);font-weight:600;margin-top:8px}.trial{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}.trial label{font-size:12px;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.trial input{font:inherit;color:inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}.small{font-size:12px}
 #ret{display:contents}
 #page.doc:has(.amount){max-width:1000px}#page .box{margin-top:18px}input.amount{width:110px;font:inherit;color:inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}.trial select{font:inherit;color:inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}#page .table td{padding:10px 14px}
+
+/* ---------- clean reading layout: one centred, roomy sheet in the middle ---------- */
+main.main{max-width:1080px;padding:24px clamp(20px,3.5vw,56px) 80px}
+#page,#page.doc{margin:28px 0 0;width:100%}
+#page.doc:not(.home):not(:has(.iv-grid)){max-width:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(22px,4.5vw,60px);font-size:16px;line-height:1.75}
+#page.doc h1{margin:4px 0 14px;line-height:1.15}
+#page.doc h2{margin:40px 0 12px;font-size:21px;line-height:1.35}
+#page.doc h3{margin:30px 0 10px;font-size:17px}
+#page.doc p{margin:0 0 16px}
+#page.doc ul,#page.doc ol{padding-inline-start:22px;margin:0 0 18px}#page.doc li{margin:7px 0}
+#page.doc .row{gap:10px;margin:18px 0}
+#page.doc .crumbs{margin-bottom:22px}
+#page.doc .mute.small,#page .small{line-height:1.6}
+/* inside the sheet nothing floats a second time */
+#page.doc:not(.home):not(:has(.iv-grid)) :is(.box,.table,.card){box-shadow:none}
+#page .box{margin-top:28px;padding:24px 26px;background:var(--soft2)}
+#page .table{margin:20px 0}
+#page.doc table{margin:8px 0 22px;font-size:14.5px;line-height:1.6}#page.doc .table table{margin:0}
+#page.doc th,#page.doc td{padding:13px 12px}
+#page.doc .table td{padding:14px 18px}#page.doc .table th{padding:14px 18px}
+/* lists: laws, paragraphs, chapters */
+#page .lawlist a{gap:18px;align-items:baseline;padding:15px 14px;border-radius:12px;border-bottom:1px solid var(--line);line-height:1.55}
+#page .lawlist a:hover{border-bottom-color:transparent}
+#page .lawlist a>b:first-child{color:var(--gink)}
+#page .lawlist .mute{font-size:13.5px}
+#page details{padding:14px 0}#page summary{cursor:pointer;font-size:16px;padding:4px 0}#page details .lawlist{margin-top:8px}
+#find{height:48px;border-radius:12px;padding:0 16px;margin:8px 0 20px}
+/* a paragraph of law, broken into its numbered parts */
+#page .book{background:none;border:0;box-shadow:none;padding:0;max-width:70ch;font:18px/1.85 Georgia,"Times New Roman",serif}
+#page .book h1{margin:0 0 24px}#page .book h2{font-size:22px;margin:40px 0 14px}
+.lawtext{white-space:normal;max-width:72ch;margin:28px 0;font:17px/1.85 Georgia,"Times New Roman",serif}
+.lawtext p{margin:0 0 14px!important;white-space:pre-wrap}
+.lawtext p.n1{padding-inline-start:2.2em;text-indent:-2.2em}
+.lawtext p.n2{padding-inline-start:4em;text-indent:-1.6em}
+#page h4+.lawtext{margin-top:10px}
+/* forms */
+#page.doc textarea{padding:14px 16px;border-radius:14px}
+#page .iv-q{padding:22px 0}
+#page .iv-grid .card{padding:clamp(22px,3vw,40px);border-radius:22px}
+#page .iv-grid h2{line-height:1.3}
+#page .q{margin-top:32px}
+@media(max-width:860px){main.main{padding:16px 12px 60px}#page.doc:not(.home):not(:has(.iv-grid)){padding:20px 16px;border-radius:16px}#page.doc .table td{padding:10px}}
+[dir=rtl] #page .book{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,serif;line-height:2.2}
